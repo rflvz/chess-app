@@ -8,7 +8,7 @@ import express, { Express } from 'express';
 import {  startGame, makeMove, getGameState, getBotMove } from '../../controllers/gameController';
 import { gameManager } from '../../services/gameManager';
 import { chessEngineClient } from '../../services/chessEngineClient';
-import { TEST_FENS, TEST_MOVES } from '../helpers/testData';
+import { TEST_FENS } from '../helpers/testData';
 
 // Mock de servicios
 jest.mock('../../services/gameManager');

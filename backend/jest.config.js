@@ -7,7 +7,8 @@ module.exports = {
     'src/**/*.ts',
     '!src/**/*.d.ts',
     '!src/**/index.ts',
-    '!src/**/*.types.ts'
+    '!src/**/*.types.ts',
+    '!src/__tests__/**/*.ts'
   ],
   coverageThreshold: {
     global: {
