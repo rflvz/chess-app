@@ -23,15 +23,16 @@ https://github.com/rflvz/chess-app
 
 ---
 
-## 🚨 ESTADO REAL Y HONESTO DEL PROYECTO
+## 🚨 ESTADO REAL Y HONESTO DEL PROYECTO (ACTUALIZADO)
 
 ```
-[████████░░░░░░░░░░░░] 40% Completado Real
+[████░░░░░░░░░░░░░░░░] 20% Completado Real
 
-✅ Chess Engine (Python)      → 100% + Tests ✅
-⚠️  Backend (Node.js)          → 80% (código OK, SIN tests ❌)
-❌ Backend Tests               → 0% (CRÍTICO)
-⚠️  Tests Integración/E2E      → 20% (solo estructura)
+⚠️  Chess Engine (Python)      → 50% (código OK, tests SIN ejecutar ❌)
+⚠️  Backend (Node.js)          → 50% (código OK, SIN tests ❌)
+❌ Backend Tests               → 0% (NO existen)
+❌ Tests Chess Engine          → 0% (existen pero nunca ejecutados)
+❌ Tests Integración/E2E       → 0% (solo estructura)
 ❌ Frontend (React)            → 0% (todo por hacer)
 ✅ Documentación               → 100%
 ✅ Git/GitHub                  → 100% sincronizado
@@ -39,9 +40,31 @@ https://github.com/rflvz/chess-app
 
 ---
 
-## ⚡ ORDEN DE TRABAJO OBLIGATORIO
+## ⚡ ORDEN DE TRABAJO OBLIGATORIO (ACTUALIZADO)
 
-### 🔴 PASO 1: Tests del Backend (PRIMERO - No negociable)
+### 🔴 PASO 0: Verificar Chess Engine (ANTES QUE TODO)
+
+**Archivo:** `AGENTE1_VERIFICAR_CHESS_ENGINE.md` ← **LEE ESTE PRIMERO**
+
+**Por qué paso 0:**
+- Chess Engine tiene tests pero **NUNCA se han ejecutado**
+- No hay venv creado
+- No hay dependencias instaladas
+- **No sabemos si funciona**
+
+**Tareas:**
+- Crear venv
+- Instalar dependencias
+- Ejecutar pytest (tests/)
+- Arreglar bugs si existen
+- Verificar API Flask
+- Documentar resultados
+
+**Tiempo:** 2-3 horas  
+**Agente:** Chess Engine Specialist  
+**Bloqueante:** Backend depende de un motor funcional
+
+### 🔴 PASO 1: Tests del Backend (SEGUNDO - No negociable)
 
 **Archivo:** `AGENTE2_TESTS_BACKEND.md` ← **LEE ESTE**
 
