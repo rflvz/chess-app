@@ -1,5 +1,7 @@
 # ♟️ Chess App - Ajedrez vs Bot 400 ELO
 
+**🔗 Repositorio:** https://github.com/rflvz/chess-app
+
 Aplicación de ajedrez con arquitectura híbrida Python + TypeScript. Juega contra un bot calibrado a ~400 ELO con interfaz web moderna.
 
 ## 🏗️ Arquitectura
