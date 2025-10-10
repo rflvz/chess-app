@@ -42,25 +42,25 @@ Este documento describe el flujo de trabajo completo entre agentes, dependencias
 #### Tiempo Estimado: 2-3 horas
 
 #### Checklist Pre-inicio
-- [ ] Python 3.10+ instalado
-- [ ] Carpeta `chess-engine/` creada
-- [ ] `.cursorrules` de chess-engine revisado
+- [x] Python 3.10+ instalado ✅ 2025-10-10
+- [x] Carpeta `chess-engine/` creada ✅ 2025-10-10
+- [x] `.cursorrules` de chess-engine revisado ✅ 2025-10-10
 
 #### Tareas del Agente 1
 1. **Setup Inicial (15 min)**
-   - [ ] Crear `venv` virtual environment
-   - [ ] Crear `requirements.txt` con dependencias:
+   - [x] Crear `venv` virtual environment ✅ 2025-10-10
+   - [x] Crear `requirements.txt` con dependencias: ✅ 2025-10-10
      ```txt
      python-chess==1.999
      flask==3.0.0
      flask-cors==4.0.0
      ```
-   - [ ] Instalar dependencias
+   - [x] Instalar dependencias ✅ 2025-10-10
 
 2. **Implementar Motor (1 hora)**
-   - [ ] `engine.py` - Clase ChessEngine
-   - [ ] Validación de movimientos con python-chess
-   - [ ] Generación de movimientos legales
+   - [x] `engine.py` - Clase ChessEngine ✅ 2025-10-10
+   - [x] Validación de movimientos con python-chess ✅ 2025-10-10
+   - [x] Generación de movimientos legales ✅ 2025-10-10
 
 3. **Implementar Bot 400 ELO (45 min)**
    - [ ] `bot.py` - Algoritmo Minimax

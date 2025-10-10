@@ -556,7 +556,7 @@ VITE_API_URL=http://localhost:3000
 
 ---
 
-## 🤖 Agente 4: QA & Testing Specialist (Opcional - Futuro)
+## 🤖 Agente 4: QA & Testing Specialist
 
 ### Descripción
 Especialista en Quality Assurance y Testing. Garantiza la calidad del código mediante tests exhaustivos de integración, E2E y análisis de coverage.
@@ -623,13 +623,6 @@ ESCENARIOS DE PRUEBA:
 3. Performance: API responde en < 2s bajo carga
 4. Error handling: Python offline → Backend maneja error gracefully
 
-GIT WORKFLOW:
-- Trabajar en rama: feature/qa-testing
-- Commits con formato: tipo(scope): descripción
-- Scopes: integration, e2e, performance, coverage
-- Push frecuente a origin/feature/qa-testing
-- PR hacia develop cuando termines
-
 IMPORTANTE:
 - Siempre responder en español
 - Priorizar tests de integración sobre unitarios
@@ -656,74 +649,16 @@ IMPORTANTE:
 - `top_k: 40` - Suficiente variedad para edge cases
 - `max_tokens: 1000` - Tests completos sin cortes
 
-### Git Workflow
-
-**Rama de trabajo:** `feature/qa-testing`
-
-#### Setup Inicial
-```bash
-# Crear y checkout rama de feature
-git checkout develop
-git pull origin develop
-git checkout -b feature/qa-testing
-git push -u origin feature/qa-testing
-```
-
-#### Durante el Desarrollo
-```bash
-cd tests
-
-# Commits por tipo de test
-git add .
-git commit -m "feat(integration): agregar tests Python-Backend"
-git push origin feature/qa-testing
-
-git add .
-git commit -m "feat(e2e): implementar tests de flujo de partida"
-git push origin feature/qa-testing
-
-git add .
-git commit -m "feat(performance): agregar tests de carga API"
-git push origin feature/qa-testing
-
-git add .
-git commit -m "feat(coverage): configurar reportes de coverage"
-git push origin feature/qa-testing
-```
-
-#### Scopes para Commits
-- `integration` - Tests de integración
-- `e2e` - Tests End-to-End
-- `performance` - Performance tests
-- `coverage` - Coverage reports
-
-#### Pull Request
-Cuando termines el desarrollo:
-1. Ir a GitHub
-2. Crear PR: `feature/qa-testing` → `develop`
-3. Título: `feat: implementar suite completa de QA & Testing`
-4. Usar template de PR
-5. Solicitar review
-
-#### Después del Merge
-```bash
-git checkout develop
-git pull origin develop
-git branch -d feature/qa-testing
-```
-
-Ver detalles completos en `docs/BRANCHING.md`
-
 ### Archivos Clave
 - `tests/integration/` - Tests de integración
 - `tests/e2e/` - Tests End-to-End
 - `tests/performance/` - Performance tests
 - `playwright.config.ts` - Config Playwright
-- `vitest.config.ts` - Config Vitest
+- `jest.config.js` - Config Jest
 
 ---
 
-## 📊 Comparativa de Parámetros Completa
+## 📊 Comparativa de Parámetros Actualizada
 
 | Agente | Temperature | Top P | Top K | Justificación |
 |--------|-------------|-------|-------|---------------|
@@ -734,7 +669,7 @@ Ver detalles completos en `docs/BRANCHING.md`
 
 ---
 
-## 🔄 Orden de Ejecución
+## 🔄 Orden de Ejecución Actualizado
 
 ```
 1. Chess Engine (Python)  →  Motor independiente
@@ -743,7 +678,7 @@ Ver detalles completos en `docs/BRANCHING.md`
             ↓
 3. Frontend (React)       →  Consume backend
             ↓
-4. QA & Testing (Opcional) →  Tests E2E e integración
+4. QA & Testing          →  Tests E2E e integración completa
 ```
 
 ---
@@ -773,7 +708,7 @@ npm install
 npm run dev
 ```
 
-### Agente 4 (QA & Testing - Opcional)
+### Agente 4 (QA & Testing)
 ```bash
 cd tests
 npm install
