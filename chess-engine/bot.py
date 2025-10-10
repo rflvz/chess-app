@@ -180,7 +180,7 @@ class ChessBot400:
         Args:
             elo_level: Nivel ELO deseado (200-800 soportado)
         """
-        if elo_level < 200:
+        if elo_level <= 200:
             # Muy principiante
             self.depth = 1
             self.error_rate = 0.25

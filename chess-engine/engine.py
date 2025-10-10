@@ -69,7 +69,7 @@ class ChessEngine:
                 self.depth - 1, 
                 float('-inf'), 
                 float('inf'), 
-                not board.turn  # Siguiente turno es del oponente
+                board.turn  # Después del push, board.turn ya es del oponente
             )
             
             board.pop()
