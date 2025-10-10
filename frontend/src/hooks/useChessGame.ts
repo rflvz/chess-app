@@ -13,35 +13,38 @@ export function useChessGame() {
     chess.load(store.fen);
   }
 
-  // Callbacks para WebSocket
+  // Callbacks para WebSocket (sin dependencias para evitar recreación)
   const handleGameUpdated = useCallback((data: any) => {
     console.log('Game updated:', data);
-    store.setFen(data.fen);
-    store.setMoves(data.moves || []);
-    store.setStatus(data.status);
-    if (data.winner) store.setWinner(data.winner);
-    if (data.lastMove) store.setLastMove(data.lastMove);
-    store.setIsPlayerTurn(true); // Después de bot, es turno del jugador
-    store.setLoading(false);
-  }, [store]);
+    const currentStore = useGameStore.getState();
+    currentStore.setFen(data.fen);
+    currentStore.setMoves(data.moves || []);
+    currentStore.setStatus(data.status);
+    if (data.winner) currentStore.setWinner(data.winner);
+    if (data.lastMove) currentStore.setLastMove(data.lastMove);
+    currentStore.setIsPlayerTurn(true); // Después de bot, es turno del jugador
+    currentStore.setLoading(false);
+  }, []);
 
   const handleBotMove = useCallback((data: any) => {
     console.log('Bot moved:', data);
-    store.setFen(data.fen);
-    store.setLastMove(data.move);
-    store.setEvaluation(data.evaluation);
-    store.setStatus(data.status);
-    if (data.winner) store.setWinner(data.winner);
-    store.setIsPlayerTurn(true);
-    store.setLoading(false);
-  }, [store]);
+    const currentStore = useGameStore.getState();
+    currentStore.setFen(data.fen);
+    currentStore.setLastMove(data.move);
+    currentStore.setEvaluation(data.evaluation);
+    currentStore.setStatus(data.status);
+    if (data.winner) currentStore.setWinner(data.winner);
+    currentStore.setIsPlayerTurn(true);
+    currentStore.setLoading(false);
+  }, []);
 
   const handleError = useCallback((data: any) => {
     console.error('Error:', data);
-    store.setError(data.message);
-    store.setLoading(false);
-    store.setIsPlayerTurn(true);
-  }, [store]);
+    const currentStore = useGameStore.getState();
+    currentStore.setError(data.message);
+    currentStore.setLoading(false);
+    currentStore.setIsPlayerTurn(true);
+  }, []);
 
   // Inicializar WebSocket
   const { connected, joinGame, sendMove } = useSocket(
