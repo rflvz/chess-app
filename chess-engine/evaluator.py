@@ -47,7 +47,11 @@ def evaluate_position(board: chess.Board) -> float:
         board: Tablero de python-chess a evaluar
         
     Returns:
-        float: Evaluación de la posición en centipeones (peones = 1.0)
+        # Retorna un float que representa la evaluación de la posición desde la perspectiva de las blancas.
+        # El valor es la diferencia de material y bonificación posicional, expresado en "peones" (ej: 1.0 = un peón de ventaja para las blancas,
+        # -1.0 = un peón de ventaja para las negras, 0.0 = posición equilibrada).
+        # Valores muy grandes (±9999.0) indican jaque mate a favor de uno de los bandos.
+        float
         
     Examples:
         >>> board = chess.Board()
@@ -75,10 +79,13 @@ def evaluate_position(board: chess.Board) -> float:
         # Contar piezas negras
         black_pieces = len(board.pieces(piece_type, chess.BLACK))
         
-        # Agregar a la puntuación
+        # Por cada tipo de pieza (peón, caballo, alfil, torre, dama, rey),
+        # calculamos la diferencia entre la cantidad de piezas blancas y negras,
+        # multiplicamos esa diferencia por el valor asignado a ese tipo de pieza
+        # (por ejemplo, peón=1, caballo=3, etc.), y sumamos el resultado al puntaje total.
+        # Esto refleja la ventaja o desventaja material para las blancas.
         piece_value = PIECE_VALUES[piece_type]
         score += (white_pieces - black_pieces) * piece_value
-    
     # Evaluar posición de peones (bonificación por posición)
     for square in chess.SQUARES:
         piece = board.piece_at(square)
