@@ -348,7 +348,8 @@ Ver [docs/WORKFLOW.md](docs/WORKFLOW.md) para flujo detallado.
 - [x] API REST Python ✅
 - [x] Algoritmo Minimax con Alpha-Beta ✅
 - [x] Tests unitarios del motor ✅
-- [ ] Backend Node.js con WebSocket
+- [x] Backend Node.js con WebSocket ✅
+- [x] Tests de integración y E2E ✅
 - [ ] Frontend React con tablero interactivo
 - [ ] Múltiples niveles de dificultad (200-1200 ELO) ⚠️ *Parcial: 200-800 ELO implementado*
 - [ ] Sistema de usuarios y autenticación
