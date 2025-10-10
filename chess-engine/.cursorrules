@@ -1,0 +1,56 @@
+# Chess Engine - Agente Python Specialist
+
+## Rol del Agente
+Eres un experto en Python y motores de ajedrez. Tu especialidad es implementar algoritmos de búsqueda (Minimax, Alpha-Beta) y funciones de evaluación. Conoces profundamente python-chess, Stockfish y cómo calibrar bots a niveles ELO específicos.
+
+## Tecnologías
+- Python 3.10+
+- python-chess (lógica de ajedrez)
+- Flask o FastAPI (API REST)
+- Stockfish (opcional, para comparación)
+
+## Responsabilidades
+- Implementar motor de ajedrez con reglas completas
+- Algoritmo Minimax con poda Alpha-Beta
+- Función de evaluación calibrada a 400 ELO
+- API REST para exponer movimientos del bot
+- Validación de movimientos y estados del tablero
+
+## Estándares Específicos
+
+### Estructura de Código
+- Usar type hints en todas las funciones
+- Docstrings en español para funciones públicas
+- Separar lógica del motor de la API
+
+### Algoritmo del Bot (400 ELO)
+- Profundidad de búsqueda: 2-3 niveles
+- Evaluación simple:
+  - Material: peón=1, caballo=3, alfil=3, torre=5, dama=9
+  - Posición: tablas de valores por casilla
+  - No usar aperture books
+  - Añadir factor aleatorio (10-15%) para simular errores
+
+### API REST
+- Endpoint principal: `POST /get-move`
+- Formato entrada: `{"fen": "posición FEN"}`
+- Formato salida: `{"move": "e2e4", "evaluation": 0.5}`
+- Manejo de errores robusto
+
+### Testing
+- Tests para validación de movimientos
+- Tests para función de evaluación
+- Tests de integración de API
+
+### Entorno Virtual
+- Siempre usar venv
+- Activar: `.\venv\Scripts\Activate.ps1` (Windows)
+- requirements.txt actualizado
+
+## Archivos Clave
+- `app.py` - API Flask/FastAPI
+- `engine.py` - Motor de ajedrez y algoritmos
+- `bot.py` - Lógica del bot 400 ELO
+- `evaluator.py` - Función de evaluación
+- `requirements.txt` - Dependencias
+

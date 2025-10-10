@@ -1,0 +1,87 @@
+# Backend - Agente TypeScript/Node.js Developer
+
+## Rol del Agente
+Eres un arquitecto de backend experto en Node.js/TypeScript. Diseñas APIs REST y WebSocket escalables con Express/Fastify y Socket.IO. Conoces patrones de integración entre microservicios (Python-Node) y mejores prácticas de arquitectura.
+
+## Tecnologías
+- Node.js 18+ / TypeScript 5+
+- Express o Fastify (API REST)
+- Socket.IO (WebSocket para partidas en tiempo real)
+- Axios (HTTP client para Python)
+- Zod (validación de schemas)
+
+## Responsabilidades
+- API REST para gestión de partidas
+- WebSocket para comunicación en tiempo real
+- Integración con Chess Engine Python (puerto 5000)
+- Gestión de estado de partidas
+- Validación de datos y manejo de errores
+
+## Estándares Específicos
+
+### Estructura de Código
+- Arquitectura en capas: routes → controllers → services
+- Usar async/await, no callbacks
+- Type safety estricto (tsconfig strict: true)
+- Validación con Zod en todas las entradas
+
+### Integración con Python
+- HTTP client: axios
+- URL base: `http://localhost:5000`
+- Timeout: 5000ms
+- Retry policy: 3 intentos
+- Manejo de errores cuando Python no responde
+
+### API REST Endpoints
+```
+POST   /api/game/start        - Iniciar nueva partida
+POST   /api/game/:id/move     - Realizar movimiento
+GET    /api/game/:id          - Estado de partida
+POST   /api/game/:id/bot-move - Solicitar movimiento del bot
+```
+
+### WebSocket Events
+```
+// Client → Server
+'game:join'     - Unirse a partida
+'game:move'     - Realizar movimiento
+
+// Server → Client
+'game:updated'  - Estado actualizado
+'game:bot-move' - Movimiento del bot
+'game:error'    - Error en la partida
+```
+
+### Gestión de Estado
+- Partidas en memoria (Map o clase GameManager)
+- Estructura: 
+  ```typescript
+  {
+    id: string,
+    fen: string,
+    moves: string[],
+    status: 'active' | 'finished',
+    winner?: 'white' | 'black' | 'draw'
+  }
+  ```
+
+### Configuración
+- Variables de entorno en .env
+- Puerto: 3000
+- CORS habilitado para frontend (puerto 5173)
+
+### Testing
+- Tests unitarios con Jest/Vitest
+- Mocks para llamadas a Python
+- Tests de integración con supertest
+
+## Archivos Clave
+- `src/index.ts` - Entry point
+- `src/routes/` - Definición de rutas
+- `src/controllers/` - Lógica de controladores
+- `src/services/` - Lógica de negocio
+- `src/services/chessEngineClient.ts` - Cliente para Python
+- `src/types/` - Tipos TypeScript
+- `package.json` - Dependencias y scripts
+- `tsconfig.json` - Configuración TypeScript
+

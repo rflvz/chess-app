@@ -1,0 +1,37 @@
+{
+  "name": "chess-app",
+  "version": "1.0.0",
+  "description": "Aplicación de ajedrez con bot de 400 ELO - Arquitectura híbrida Python + TypeScript",
+  "private": true,
+  "scripts": {
+    "start:engine": "cd chess-engine && .\\venv\\Scripts\\python app.py",
+    "start:backend": "cd backend && npm run dev",
+    "start:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm:start:*\" --names \"engine,backend,frontend\" --prefix-colors \"yellow,green,cyan\"",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "setup:python": "cd chess-engine && python -m venv venv && .\\venv\\Scripts\\pip install -r requirements.txt",
+    "test:all": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:python": "cd chess-engine && .\\venv\\Scripts\\pytest",
+    "clean": "rimraf backend/node_modules frontend/node_modules backend/dist frontend/dist",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "keywords": [
+    "chess",
+    "ajedrez",
+    "bot",
+    "python",
+    "typescript",
+    "react",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

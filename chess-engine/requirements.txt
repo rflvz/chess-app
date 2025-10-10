@@ -1,0 +1,16 @@
+# Chess Engine - Dependencias Python
+
+# Motor de ajedrez
+python-chess==1.999
+
+# API REST
+flask==3.0.0
+flask-cors==4.0.0
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Utilities
+python-dotenv==1.0.0
+

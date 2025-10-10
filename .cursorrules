@@ -1,0 +1,43 @@
+# Chess App - Reglas Globales del Proyecto
+
+## Contexto del Proyecto
+Este es un proyecto de ajedrez híbrido con arquitectura multi-servicio:
+- **Chess Engine**: Motor de ajedrez en Python con bot calibrado a 400 ELO
+- **Backend**: API REST + WebSocket en Node.js/TypeScript
+- **Frontend**: Interfaz React/TypeScript con tablero interactivo
+
+## Reglas Generales
+
+### Comunicación
+- Siempre responder en español
+- Ser explícito sobre qué servicio se está modificando
+- Documentar decisiones técnicas importantes
+
+### Estándares de Código
+- Usar nombres descriptivos en español para variables de negocio
+- Nombres técnicos (funciones, clases) en inglés
+- Comentarios en español
+- README y documentación en español
+
+### Git y Versionado
+- Commits en español con mensajes descriptivos
+- Formato: `tipo: descripción corta`
+- Tipos: feat, fix, docs, refactor, test, style
+
+### Arquitectura
+- Cada servicio es independiente
+- Comunicación vía HTTP/WebSocket
+- No usar Docker (desarrollo local)
+- Puertos:
+  - Python Engine: 5000
+  - Backend Node: 3000
+  - Frontend: 5173
+
+### Testing
+- Tests unitarios para lógica de negocio
+- Tests de integración para comunicación entre servicios
+
+### Dependencias
+- Mantener requirements.txt y package.json actualizados
+- Documentar dependencias nuevas en README
+
