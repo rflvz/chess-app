@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/WORKFLOW.md",
+                "file": "docs/AGENTS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "WORKFLOW"
+              "title": "AGENTS"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "docs/WORKFLOW.md",
+                "file": "docs/AGENTS.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Enlaces entrantes de WORKFLOW"
+              "title": "Enlaces entrantes de AGENTS"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "docs/WORKFLOW.md",
+                "file": "docs/AGENTS.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Enlaces salientes de WORKFLOW"
+              "title": "Enlaces salientes de AGENTS"
             }
           },
           {
@@ -142,13 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "docs/WORKFLOW.md",
+                "file": "docs/AGENTS.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Esquema de WORKFLOW"
+              "title": "Esquema de AGENTS"
             }
           }
         ]
@@ -172,24 +172,22 @@
   },
   "active": "bd901d3a3250a207",
   "lastOpenFiles": [
-    "backend/API.md",
-    "backend/README.md",
-    "backend/src/routes/index.ts",
-    "backend/src/routes/gameRoutes.ts",
-    "backend/src/routes",
-    "backend/src/controllers/gameController.ts",
-    "backend/src/controllers",
-    "backend/src/services/gameManager.ts",
-    "backend/src/services/chessEngineClient.ts",
-    "backend/src/services",
-    "backend/src/types/index.ts",
-    "backend/src/types/api.types.ts",
+    "tests/e2e/game-flow.spec.ts",
+    "tests/integration/python-backend.test.ts",
+    "tests/integration",
+    "tests/e2e",
     "tests/README.md",
+    "tests/vitest.integration.config.ts",
     "docs/CONTRIBUTING.md",
     "docs/BRANCHING.md",
-    "docs/AGENTS.md",
     "docs/SETUP_COMPLETADO.md",
     "docs/ARCHITECTURE.md",
+    "docs/AGENTS.md",
+    "tests/playwright.config.ts",
+    "tests/package.json",
+    "tests/coverage",
+    "tests/performance",
+    "tests",
     "docs/WORKFLOW.md",
     "MOTOR_COMPLETADO.md",
     "chess-engine/SETUP_COMPLETADO.md",
@@ -208,6 +206,7 @@
     "frontend/node_modules/@vitest/snapshot/node_modules/pretty-format/README.md",
     "frontend/node_modules/@vitest/runner/node_modules/yocto-queue/readme.md",
     "frontend/node_modules/@vitest/runner/node_modules/p-limit/readme.md",
+    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/unified-signatures.md",
     "backend/node_modules/ts-node-dev/icons/node_error.png",
     "backend/node_modules/ts-node-dev/icons/node_info.png",
     "backend/node_modules/istanbul-reports/lib/html-spa/assets/sort-arrow-sprite.png",
