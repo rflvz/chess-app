@@ -56,6 +56,13 @@ chess-engine/
 ├── evaluator.py     # Función evaluación
 └── requirements.txt
 
+GIT WORKFLOW:
+- Trabajar en rama: feature/chess-engine
+- Commits con formato: tipo(scope): descripción
+- Scopes: engine, bot, evaluator, api
+- Push frecuente a origin/feature/chess-engine
+- PR hacia develop cuando termines
+
 IMPORTANTE:
 - Siempre responder en español
 - No usar Docker
@@ -80,6 +87,68 @@ IMPORTANTE:
 - `top_p: 0.85` - Balance entre creatividad y precisión
 - `top_k: 40` - Suficiente variedad sin divagar
 - `max_tokens: 1000` - Evita cortes en respuestas
+
+### Git Workflow
+
+**Rama de trabajo:** `feature/chess-engine`
+
+#### Setup Inicial
+```bash
+# Crear y checkout rama de feature
+git checkout develop
+git pull origin develop
+git checkout -b feature/chess-engine
+git push -u origin feature/chess-engine
+```
+
+#### Durante el Desarrollo
+```bash
+cd chess-engine
+
+# Commits frecuentes con conventional commits
+git add .
+git commit -m "feat(engine): implementar estructura base del motor"
+git push origin feature/chess-engine
+
+git add .
+git commit -m "feat(bot): agregar algoritmo Minimax profundidad 2"
+git push origin feature/chess-engine
+
+git add .
+git commit -m "feat(evaluator): implementar función de evaluación"
+git push origin feature/chess-engine
+
+git add .
+git commit -m "test(engine): agregar tests unitarios"
+git push origin feature/chess-engine
+
+git add .
+git commit -m "feat(api): crear endpoint /get-move con Flask"
+git push origin feature/chess-engine
+```
+
+#### Scopes para Commits
+- `engine` - Motor principal
+- `bot` - Bot y Minimax
+- `evaluator` - Función de evaluación
+- `api` - API Flask
+
+#### Pull Request
+Cuando termines el desarrollo:
+1. Ir a GitHub
+2. Crear PR: `feature/chess-engine` → `develop`
+3. Título: `feat: implementar Chess Engine con bot 400 ELO`
+4. Usar template de PR
+5. Solicitar review
+
+#### Después del Merge
+```bash
+git checkout develop
+git pull origin develop
+git branch -d feature/chess-engine
+```
+
+Ver detalles completos en `docs/BRANCHING.md`
 
 ### Archivos Clave
 - `app.py` - Entry point y API
@@ -151,6 +220,13 @@ INTEGRACIÓN CON PYTHON:
 - Endpoint: POST /get-move
 - Timeout: 5000ms, 3 reintentos
 
+GIT WORKFLOW:
+- Trabajar en rama: feature/backend-api
+- Commits con formato: tipo(scope): descripción
+- Scopes: api, websocket, services, controllers, routes
+- Push frecuente a origin/feature/backend-api
+- PR hacia develop cuando termines
+
 IMPORTANTE:
 - Siempre responder en español
 - No usar Docker
@@ -174,6 +250,69 @@ IMPORTANTE:
 - `temperature: 0.4` - Ligera creatividad para arquitectura
 - `top_p: 0.9` - Mayor variedad para soluciones arquitectónicas
 - `max_tokens: 1000` - Código completo sin cortes
+
+### Git Workflow
+
+**Rama de trabajo:** `feature/backend-api`
+
+#### Setup Inicial
+```bash
+# Crear y checkout rama de feature
+git checkout develop
+git pull origin develop
+git checkout -b feature/backend-api
+git push -u origin feature/backend-api
+```
+
+#### Durante el Desarrollo
+```bash
+cd backend
+
+# Commits por funcionalidad
+git add .
+git commit -m "feat(api): configurar Express y estructura base"
+git push origin feature/backend-api
+
+git add .
+git commit -m "feat(services): implementar cliente HTTP para Python engine"
+git push origin feature/backend-api
+
+git add .
+git commit -m "feat(websocket): configurar Socket.IO"
+git push origin feature/backend-api
+
+git add .
+git commit -m "feat(controllers): agregar gestión de partidas"
+git push origin feature/backend-api
+
+git add .
+git commit -m "test(integration): agregar tests de integración con Python"
+git push origin feature/backend-api
+```
+
+#### Scopes para Commits
+- `api` - API REST general
+- `websocket` - Socket.IO
+- `services` - Servicios de negocio
+- `controllers` - Controladores
+- `routes` - Rutas
+
+#### Pull Request
+Cuando termines el desarrollo:
+1. Ir a GitHub
+2. Crear PR: `feature/backend-api` → `develop`
+3. Título: `feat: implementar Backend API con integración Python`
+4. Usar template de PR
+5. Solicitar review
+
+#### Después del Merge
+```bash
+git checkout develop
+git pull origin develop
+git branch -d feature/backend-api
+```
+
+Ver detalles completos en `docs/BRANCHING.md`
 
 ### Archivos Clave
 - `src/index.ts` - Entry point
@@ -257,6 +396,13 @@ UX/UI:
 - Indicadores de turno
 - Modo responsive
 
+GIT WORKFLOW:
+- Trabajar en rama: feature/frontend-ui
+- Commits con formato: tipo(scope): descripción
+- Scopes: components, hooks, services, state, ui
+- Push frecuente a origin/feature/frontend-ui
+- PR hacia develop cuando termines
+
 IMPORTANTE:
 - Siempre responder en español
 - TailwindCSS para estilos
@@ -281,6 +427,73 @@ IMPORTANTE:
 - `top_p: 0.92` - Mayor creatividad para diseño UX
 - `top_k: 50` - Más variedad para soluciones UI
 - `max_tokens: 1000` - Componentes completos
+
+### Git Workflow
+
+**Rama de trabajo:** `feature/frontend-ui`
+
+#### Setup Inicial
+```bash
+# Crear y checkout rama de feature
+git checkout develop
+git pull origin develop
+git checkout -b feature/frontend-ui
+git push -u origin feature/frontend-ui
+```
+
+#### Durante el Desarrollo
+```bash
+cd frontend
+
+# Commits por componente
+git add .
+git commit -m "feat(components): crear componente ChessBoard"
+git push origin feature/frontend-ui
+
+git add .
+git commit -m "feat(hooks): implementar useChessGame hook"
+git push origin feature/frontend-ui
+
+git add .
+git commit -m "feat(services): agregar cliente API REST"
+git push origin feature/frontend-ui
+
+git add .
+git commit -m "feat(state): configurar Zustand store"
+git push origin feature/frontend-ui
+
+git add .
+git commit -m "style(ui): aplicar diseño responsive con Tailwind"
+git push origin feature/frontend-ui
+
+git add .
+git commit -m "test(components): agregar tests con React Testing Library"
+git push origin feature/frontend-ui
+```
+
+#### Scopes para Commits
+- `components` - Componentes React
+- `hooks` - Custom hooks
+- `services` - API clients
+- `state` - Gestión de estado
+- `ui` - Estilos y diseño
+
+#### Pull Request
+Cuando termines el desarrollo:
+1. Ir a GitHub
+2. Crear PR: `feature/frontend-ui` → `develop`
+3. Título: `feat: implementar Frontend UI con tablero interactivo`
+4. Usar template de PR
+5. Solicitar review
+
+#### Después del Merge
+```bash
+git checkout develop
+git pull origin develop
+git branch -d feature/frontend-ui
+```
+
+Ver detalles completos en `docs/BRANCHING.md`
 
 ### Archivos Clave
 - `src/App.tsx` - Componente principal
