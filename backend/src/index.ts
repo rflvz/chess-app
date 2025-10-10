@@ -5,6 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
+import gameRoutes from './routes/gameRoutes';
 
 const app = express();
 const httpServer = createServer(app);
@@ -26,11 +27,8 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Backend is running' });
 });
 
-// TODO: Agente 2 implementará:
-// - Routes para gestión de partidas
-// - Controllers para lógica de negocio
-// - Services para integración con Python
-// - WebSocket events con Socket.IO
+// Rutas de la API
+app.use('/api/game', gameRoutes);
 
 httpServer.listen(PORT, () => {
   console.log(`🟢 Backend running on http://localhost:${PORT}`);
