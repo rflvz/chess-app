@@ -94,7 +94,10 @@ export class ChessEngineClient {
    * Maneja errores de axios y los convierte en errores descriptivos
    */
   private handleError(error: unknown, attempt: number): Error {
-    if (axios.isAxiosError(error)) {
+    // Verificar si es un error tipo axios (funciona con mocks de Jest)
+    const isAxiosLike = error && typeof error === 'object' && ('isAxiosError' in error || 'code' in error || 'response' in error);
+    
+    if (isAxiosLike || axios.isAxiosError(error)) {
       const axiosError = error as AxiosError;
 
       if (axiosError.code === 'ECONNREFUSED') {

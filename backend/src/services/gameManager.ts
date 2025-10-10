@@ -155,10 +155,13 @@ export class GameManager {
       return false;
     }
 
-    const chess = new Chess(game.fen);
-    const result = chess.move(move);
-    
-    return result !== null;
+    try {
+      const chess = new Chess(game.fen);
+      const result = chess.move(move);
+      return result !== null;
+    } catch {
+      return false;
+    }
   }
 }
 

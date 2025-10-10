@@ -6,11 +6,12 @@
   "scripts": {
     "test": "vitest",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "test:e2e:ui": "vitest --ui --config vitest.e2e.config.ts",
     "test:performance": "k6 run performance/*.js",
     "test:coverage": "vitest run --coverage",
     "test:all": "npm run test:integration && npm run test:e2e",
+    "test:servers": "node scripts/test-servers.js",
     "playwright:install": "playwright install",
     "playwright:codegen": "playwright codegen http://localhost:5173"
   },
