@@ -274,12 +274,12 @@ class TestEdgeCases:
         """Debe manejar posiciones con pocos movimientos legales."""
         bot = ChessBot400()
         
-        # Posición con solo 1 movimiento legal
-        fen = '8/8/8/8/8/2k5/1q6/K7 w - - 0 1'
+        # Posición con solo 2 movimientos legales
+        fen = '8/8/8/8/8/p1k5/8/K7 w - - 0 1'
         
         move_uci, _ = bot.get_move(fen)
         
-        # Debe retornar el único movimiento posible
+        # Debe retornar un movimiento válido
         assert move_uci is not None
     
     def test_handles_promotion_positions(self):
