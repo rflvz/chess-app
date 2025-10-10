@@ -117,13 +117,16 @@ Abre tu navegador en: **http://localhost:5173**
 
 ```
 chess-app/
-├── chess-engine/          # Motor de ajedrez Python
+├── chess-engine/          # Motor de ajedrez Python ✅ COMPLETADO
 │   ├── venv/              # Entorno virtual Python
-│   ├── app.py             # API Flask
-│   ├── engine.py          # Algoritmo Minimax
-│   ├── bot.py             # Bot 400 ELO
-│   ├── evaluator.py       # Función de evaluación
-│   └── requirements.txt   # Dependencias Python
+│   ├── app.py             # API Flask ✅
+│   ├── engine.py          # Algoritmo Minimax ✅
+│   ├── bot.py             # Bot 400 ELO ✅
+│   ├── evaluator.py       # Función de evaluación ✅
+│   ├── tests/             # 60+ tests unitarios ✅
+│   ├── example_usage.py   # Ejemplo standalone ✅
+│   ├── README.md          # Documentación completa ✅
+│   └── requirements.txt   # Dependencias Python ✅
 │
 ├── backend/               # Backend Node.js/TypeScript
 │   ├── src/
@@ -290,6 +293,7 @@ Este proyecto está optimizado para desarrollo con **Cursor Pro** y agentes espe
 1. **Chess Engine Specialist** (Python) - Desarrolla el motor
 2. **Backend Developer** (TypeScript) - Desarrolla la API
 3. **Frontend Developer** (React) - Desarrolla la UI
+4. **QA & Testing Specialist** - Tests E2E, integración y performance
 
 Ver [docs/AGENTS.md](docs/AGENTS.md) para prompts optimizados y configuración.
 
@@ -298,16 +302,19 @@ Ver [docs/AGENTS.md](docs/AGENTS.md) para prompts optimizados y configuración.
 1. Desarrollar Chess Engine (independiente)
 2. Desarrollar Backend (integra con Python)
 3. Desarrollar Frontend (integra con Backend)
+4. Testing completo (E2E + Integración)
 
 Ver [docs/WORKFLOW.md](docs/WORKFLOW.md) para flujo detallado.
 
 ## 📈 Roadmap
 
-- [x] Motor de ajedrez con bot 400 ELO
-- [x] API REST Python
-- [x] Backend Node.js con WebSocket
-- [x] Frontend React con tablero interactivo
-- [ ] Múltiples niveles de dificultad (200-1200 ELO)
+- [x] Motor de ajedrez con bot 400 ELO ✅
+- [x] API REST Python ✅
+- [x] Algoritmo Minimax con Alpha-Beta ✅
+- [x] Tests unitarios del motor ✅
+- [ ] Backend Node.js con WebSocket
+- [ ] Frontend React con tablero interactivo
+- [ ] Múltiples niveles de dificultad (200-1200 ELO) ⚠️ *Parcial: 200-800 ELO implementado*
 - [ ] Sistema de usuarios y autenticación
 - [ ] Guardar y cargar partidas
 - [ ] Análisis de partidas
