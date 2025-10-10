@@ -17,6 +17,42 @@ Frontend (React/TS)  ←→  Backend (Node.js/TS)  ←→  Chess Engine (Python)
 - **Backend**: Node.js 18+ con TypeScript, Express y Socket.IO
 - **Frontend**: React 18 con TypeScript, Vite y TailwindCSS
 
+## 🌳 Estrategia de Branching
+
+Este proyecto usa **Git Flow simplificado** para organizar el desarrollo. Ver detalles completos en **[docs/BRANCHING.md](docs/BRANCHING.md)**.
+
+### Ramas Principales
+- **`main`** - Código en producción
+- **`develop`** - Rama de integración
+
+### Ramas por Agente
+- **`feature/chess-engine`** - Agente 1 (Python)
+- **`feature/backend-api`** - Agente 2 (Node.js/TS)
+- **`feature/frontend-ui`** - Agente 3 (React/TS)
+
+### Convenciones de Commits
+Seguimos [Conventional Commits](https://www.conventionalcommits.org/):
+```
+tipo(scope): descripción
+
+Tipos: feat, fix, docs, refactor, test, style, chore
+Scopes: engine, bot, api, websocket, components, hooks, etc.
+```
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Por favor lee:
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)** - Guía completa de contribución
+- **[docs/BRANCHING.md](docs/BRANCHING.md)** - Estrategia de Git y workflow
+- **[docs/AGENTS.md](docs/AGENTS.md)** - Configuración de agentes especializados
+
+### Quick Start para Contribuidores
+1. Fork el repositorio
+2. Crea tu rama: `git checkout -b feature/nombre-feature`
+3. Commit tus cambios: `git commit -m 'feat(scope): descripción'`
+4. Push a tu fork: `git push origin feature/nombre-feature`
+5. Abre un Pull Request hacia `develop`
+
 ## 📋 Prerequisitos
 
 - **Python** 3.10 o superior
