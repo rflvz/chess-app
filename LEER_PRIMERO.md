@@ -1,33 +1,48 @@
 # 👋 LEE ESTO PRIMERO
 
-## 📍 Ubicación del Proyecto
-```
-/root/chess-app/
-```
+## 🚨 IMPORTANTE: El Proyecto Cambió de Plan
 
-**⚠️ IMPORTANTE:** El proyecto está en `/root/`, NO en `/home/`
+**ANTES se pensaba:** Backend completo → Frontend  
+**REALIDAD:** Backend SIN tests → **Tests PRIMERO** → Frontend
 
 ---
 
-## 📋 Para Continuar el Trabajo
+## 📋 Para Continuar el Trabajo (ORDEN OBLIGATORIO)
 
-### 1️⃣ Lee el Estado del Proyecto:
+### 1️⃣ Lee el Plan Maestro:
 ```bash
-cat /root/chess-app/ESTADO_PROYECTO.md
+cat PLAN_MAESTRO.md
 ```
-**Contiene:** Qué está hecho, qué falta, estado de ramas, problemas resueltos
+**Contiene:** Situación real, orden de trabajo, cronograma
 
-### 2️⃣ Lee la Guía Rápida:
+### 2️⃣ Lee las Prioridades:
 ```bash
-cat /root/chess-app/QUICK_START.md
+cat PRIORIDADES_Y_ORDEN.md
 ```
-**Contiene:** Comandos inmediatos, setup, checklist, troubleshooting
+**Contiene:** Por qué tests primero, plan de acción
 
-### 3️⃣ Lee la Configuración del Agente Frontend:
+### 3️⃣ Lee el Contexto Completo:
 ```bash
-cat /root/chess-app/docs/AGENTS.md | sed -n '324,503p'
+cat CONTEXTO_COMPLETO.md
 ```
-**Contiene:** Prompt de sistema optimizado, responsabilidades, tecnologías
+**Contiene:** Qué pasó en la sesión anterior, problemas resueltos
+
+### 4️⃣ Lee Tu Trabajo (según agente):
+
+**Si vas a hacer Tests del Backend (TU PRIMER TRABAJO):**
+```bash
+cat AGENTE2_TESTS_BACKEND.md
+```
+
+**Si vas a hacer Frontend (DESPUÉS):**
+```bash
+cat PROMPTS_AGENTES.md | grep -A 250 "Agente 3"
+```
+
+**Si vas a hacer Tests E2E (AL FINAL):**
+```bash
+cat PROMPTS_AGENTES.md | grep -A 150 "Agente 4"
+```
 
 ---
 
