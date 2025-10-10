@@ -8,7 +8,7 @@ Documentación completa de endpoints REST y eventos WebSocket del backend de Che
 
 1. [Información General](#información-general)
 2. [Autenticación](#autenticación)
-3. [Endpoints REST](#endpoints-rest)
+3. [Endpoins REST](#endpoints-rest)
 4. [WebSocket Events](#websocket-events)
 5. [Tipos de Datos](#tipos-de-datos)
 6. [Códigos de Error](#códigos-de-error)
