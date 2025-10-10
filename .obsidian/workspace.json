@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "README.md",
+                "file": "docs/WORKFLOW.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "WORKFLOW"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "README.md",
+                "file": "docs/WORKFLOW.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Enlaces entrantes de README"
+              "title": "Enlaces entrantes de WORKFLOW"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "README.md",
+                "file": "docs/WORKFLOW.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Enlaces salientes de README"
+              "title": "Enlaces salientes de WORKFLOW"
             }
           },
           {
@@ -142,13 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "README.md",
+                "file": "docs/WORKFLOW.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Esquema de README"
+              "title": "Esquema de WORKFLOW"
             }
           }
         ]
@@ -172,24 +172,32 @@
   },
   "active": "bd901d3a3250a207",
   "lastOpenFiles": [
-    "GITHUB_SETUP.md",
-    "CREAR_REPO_GITHUB.md",
+    "backend/API.md",
+    "backend/README.md",
+    "backend/src/routes/index.ts",
+    "backend/src/routes/gameRoutes.ts",
+    "backend/src/routes",
+    "backend/src/controllers/gameController.ts",
+    "backend/src/controllers",
+    "backend/src/services/gameManager.ts",
+    "backend/src/services/chessEngineClient.ts",
+    "backend/src/services",
+    "backend/src/types/index.ts",
+    "backend/src/types/api.types.ts",
+    "tests/README.md",
     "docs/CONTRIBUTING.md",
     "docs/BRANCHING.md",
-    "docs/WORKFLOW.md",
-    "docs/ARCHITECTURE.md",
-    "docs/SETUP_COMPLETADO.md",
     "docs/AGENTS.md",
-    "frontend/package-lock.json",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/graphics/graphicsSymbolRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/graphics/graphicsObjectRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/graphics/graphicsDocumentRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/literal/treeRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/literal/treeitemRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/literal/treegridRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/literal/tooltipRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/literal/toolbarRole.js",
-    "frontend/node_modules/@testing-library/dom/node_modules/aria-query/lib/etc/roles/literal/timerRole.js",
+    "docs/SETUP_COMPLETADO.md",
+    "docs/ARCHITECTURE.md",
+    "docs/WORKFLOW.md",
+    "MOTOR_COMPLETADO.md",
+    "chess-engine/SETUP_COMPLETADO.md",
+    "chess-engine/IMPLEMENTATION.md",
+    "chess-engine/README.md",
+    "README.md",
+    "GITHUB_SETUP.md",
+    "CREAR_REPO_GITHUB.md",
     "frontend/node_modules/tailwindcss/src/postcss-plugins/nesting/README.md",
     "frontend/node_modules/tailwindcss/lib/postcss-plugins/nesting/README.md",
     "frontend/node_modules/@vitest/utils/node_modules/react-is/README.md",
@@ -200,14 +208,6 @@
     "frontend/node_modules/@vitest/snapshot/node_modules/pretty-format/README.md",
     "frontend/node_modules/@vitest/runner/node_modules/yocto-queue/readme.md",
     "frontend/node_modules/@vitest/runner/node_modules/p-limit/readme.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/unified-signatures.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/unbound-method.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/typedef.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/type-annotation-spacing.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/triple-slash-reference.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/TEMPLATE.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/switch-exhaustiveness-check.md",
-    "frontend/node_modules/@typescript-eslint/eslint-plugin/docs/rules/strict-boolean-expressions.md",
     "backend/node_modules/ts-node-dev/icons/node_error.png",
     "backend/node_modules/ts-node-dev/icons/node_info.png",
     "backend/node_modules/istanbul-reports/lib/html-spa/assets/sort-arrow-sprite.png",
