@@ -27,8 +27,8 @@ export interface GameStateResponse {
 }
 
 // Iniciar nueva partida
-export async function startGame(playerColor?: 'white' | 'black'): Promise<StartGameResponse> {
-  const response = await api.post('/api/game/start', { playerColor });
+export async function startGame(playerColor?: 'white' | 'black', botElo?: number): Promise<StartGameResponse> {
+  const response = await api.post('/api/game/start', { playerColor, botElo });
   return response.data;
 }
 
