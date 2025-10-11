@@ -17,6 +17,7 @@ class ChessEngine:
     Optimizaciones implementadas:
     - Transposition Table: Caché de posiciones ya evaluadas
     - Move Ordering: Prioriza movimientos prometedores
+    - Quiescence Search: Evita el horizon effect buscando en capturas
     
     Attributes:
         depth: Profundidad máxima de búsqueda (número de plys/movimientos)
@@ -179,6 +180,85 @@ class ChessEngine:
         # Ordenar de mayor a menor prioridad
         return sorted(moves, key=move_priority, reverse=True)
     
+    def quiescence_search(
+        self,
+        board: chess.Board,
+        alpha: float,
+        beta: float,
+        maximizing_player: bool,
+        max_qs_depth: int = 4
+    ) -> float:
+        """
+        Búsqueda de quietud para evitar el horizon effect.
+        
+        Busca más profundo solo en capturas y jaques hasta que la posición
+        esté "tranquila" (sin capturas inmediatas disponibles).
+        
+        Esto evita el problema del horizonte donde el motor no ve una captura
+        que ocurre justo después del límite de profundidad.
+        
+        Args:
+            board: Tablero actual
+            alpha: Mejor valor para maximizador
+            beta: Mejor valor para minimizador
+            maximizing_player: True para blancas
+            max_qs_depth: Profundidad máxima de búsqueda de quietud
+            
+        Returns:
+            float: Evaluación de la posición quieta
+        """
+        self.nodes_searched += 1
+        
+        # Evaluación estática (stand-pat)
+        stand_pat = evaluate_position(board)
+        
+        # Condición de parada
+        if max_qs_depth == 0 or board.is_game_over():
+            return stand_pat
+        
+        # Beta cutoff / Alpha cutoff
+        if maximizing_player:
+            if stand_pat >= beta:
+                return beta
+            if alpha < stand_pat:
+                alpha = stand_pat
+        else:
+            if stand_pat <= alpha:
+                return alpha
+            if beta > stand_pat:
+                beta = stand_pat
+        
+        # Solo considerar capturas (movimientos "ruidosos")
+        captures = [move for move in board.legal_moves if board.is_capture(move)]
+        
+        # Si no hay capturas, la posición está quieta
+        if not captures:
+            return stand_pat
+        
+        # Ordenar capturas por MVV-LVA
+        captures = self.order_moves(board, captures)
+        
+        # Buscar en capturas
+        for move in captures:
+            board.push(move)
+            score = self.quiescence_search(
+                board, alpha, beta, not maximizing_player, max_qs_depth - 1
+            )
+            board.pop()
+            
+            if maximizing_player:
+                if score >= beta:
+                    return beta
+                if score > alpha:
+                    alpha = score
+            else:
+                if score <= alpha:
+                    return alpha
+                if score < beta:
+                    beta = score
+        
+        return alpha if maximizing_player else beta
+    
     def minimax(
         self, 
         board: chess.Board, 
@@ -218,11 +298,15 @@ class ChessEngine:
                 return stored_value
         
         # Condiciones de parada
-        if depth == 0 or board.is_game_over():
+        if board.is_game_over():
             eval_value = evaluate_position(board)
-            # Guardar en transposition table
             self.transposition_table[board_hash] = (depth, eval_value)
             return eval_value
+        
+        # 🚀 OPTIMIZACIÓN 3: Usar Quiescence Search en profundidad 0
+        if depth == 0:
+            # En lugar de evaluación estática, buscar capturas
+            return self.quiescence_search(board, alpha, beta, maximizing_player)
         
         legal_moves = list(board.legal_moves)
         
