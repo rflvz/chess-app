@@ -233,31 +233,34 @@ class ChessBot400:
     
     def _estimate_elo(self) -> int:
         """
-        Estima el ELO aproximado según la configuración actual.
-        
+        Estima el ELO aproximado según la configuración actual del bot.
+
         Returns:
             int: ELO estimado
         """
-        if self.depth == 1:
-            return 200
-        elif self.depth == 2 and self.error_rate >= 0.20:
-            return 350
-        elif self.depth == 2 and self.error_rate >= 0.15:
-            return 450
-        elif self.depth == 2:
-            return 550
-        elif self.depth == 3 and self.error_rate >= 0.12:
-            return 750
-        elif self.depth == 3 and self.error_rate >= 0.08:
-            return 900
-        elif self.depth == 3 and self.error_rate >= 0.03:
-            return 1050
-        elif self.depth == 3 and self.error_rate >= 0.015:
-            return 1250
-        elif self.depth == 3 and self.error_rate >= 0.008:
-            return 1450
-        elif self.depth == 3 and self.error_rate >= 0.003:
-            return 1650
-        else:
-            return 1800
+        # Tabla de estimación de ELO basada en profundidad y error
+        # Orden de prioridad: profundidad descendente, error ascendente
+        configuraciones_elo = [
+            # (profundidad, error_min, error_max, elo_estimado)
+            (1, 0.20, 1.0,   200),
+            (2, 0.20, 1.0,   350),
+            (2, 0.15, 0.20,  450),
+            (2, 0.00, 0.15,  550),
+            (3, 0.12, 1.0,   750),
+            (3, 0.08, 0.12,  900),
+            (3, 0.03, 0.08,  1050),
+            (3, 0.015, 0.03, 1250),
+            (3, 0.008, 0.015,1450),
+            (3, 0.003, 0.008,1650),
+            (3, 0.000, 0.003,1800),
+            (4, 0.01, 1.0,   1900),
+            (4, 0.00, 0.01,  2000),
+            (5, 0.00, 1.0,   2100),  # Muy avanzado
+        ]
+
+        for prof, err_min, err_max, elo in configuraciones_elo:
+            if self.depth == prof and err_min <= self.error_rate < err_max:
+                return elo
+        # Caso por defecto si configuración no está en tabla
+        return 1800
 
