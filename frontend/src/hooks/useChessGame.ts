@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { Chess } from 'chess.js';
 import { useSocket } from './useSocket';
 import { useGameStore } from '../store/gameStore';
@@ -54,12 +54,12 @@ export function useChessGame() {
   );
 
   // Crear nueva partida
-  const createNewGame = async () => {
+  const createNewGame = async (botElo?: number) => {
     try {
       store.setLoading(true);
       store.setError(null);
 
-      const response = await startGame('white');
+      const response = await startGame('white', botElo);
       store.setGameId(response.gameId);
       store.setFen(response.fen);
       store.setMoves([]);
@@ -127,8 +127,8 @@ export function useChessGame() {
 
   // Obtener movimientos legales para una casilla
   const getLegalMoves = (square: string): string[] => {
-    const moves = chess.moves({ square, verbose: true });
-    return moves.map((move) => move.to);
+    const moves = chess.moves({ square: square as any, verbose: true });
+    return moves.map((move: any) => move.to);
   };
 
   // Reset game
