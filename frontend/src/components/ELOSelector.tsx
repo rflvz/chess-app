@@ -19,8 +19,8 @@ const ELO_OPTIONS: ELOOption[] = [
   { value: 800, label: 'Intermedio', description: 'Juega decente - Busca 3 movimientos (~2s)', icon: '♟️' },
   { value: 1000, label: 'Intermedio Alto', description: 'Desafiante - Comete pocos errores (~3s)', icon: '⚔️' },
   { value: 1200, label: 'Avanzado', description: 'Juega fuerte - Muy preciso (~3s)', icon: '🎯' },
-  { value: 1400, label: 'Experto', description: 'Nivel experto - Busca 4 movimientos (~6s)', icon: '👑' },
-  { value: 1600, label: 'Maestro', description: 'Nivel maestro - Casi perfecto (~8s)', icon: '🏆' },
+  { value: 1400, label: 'Experto', description: 'Nivel experto - Casi sin errores (~3-4s)', icon: '👑' },
+  { value: 1600, label: 'Maestro', description: 'Nivel maestro - Perfección (~3-5s)', icon: '🏆' },
 ];
 
 export function ELOSelector({ onSelectELO, onCancel, loading }: ELOSelectorProps) {

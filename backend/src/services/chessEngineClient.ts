@@ -4,7 +4,7 @@ import axios, { AxiosError } from 'axios';
 import { BotMoveResponse } from '../types/game.types';
 
 const PYTHON_ENGINE_URL = process.env.PYTHON_ENGINE_URL || 'http://localhost:5000';
-const TIMEOUT = 15000; // 15 segundos (para niveles altos con depth=4-5)
+const TIMEOUT = 30000; // 30 segundos (para niveles expertos con depth=4)
 const MAX_RETRIES = 3;
 
 /**

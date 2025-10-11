@@ -190,52 +190,28 @@ class ChessBot400:
         Args:
             elo_level: Nivel ELO deseado (200-2000)
         """
-        if elo_level <= 200:
-            # Muy principiante
-            self.depth = 1
-            self.error_rate = 0.25
-            self.suboptimal_move_chance = 0.40
-        elif elo_level < 400:
-            # Principiante
-            self.depth = 2
-            self.error_rate = 0.20
-            self.suboptimal_move_chance = 0.30
-        elif elo_level < 600:
-            # Nivel bajo
-            self.depth = 2
-            self.error_rate = 0.15
-            self.suboptimal_move_chance = 0.20
-        elif elo_level < 800:
-            # Nivel medio-bajo
-            self.depth = 3
-            self.error_rate = 0.12
-            self.suboptimal_move_chance = 0.18
-        elif elo_level < 1000:
-            # Nivel medio-alto
-            self.depth = 3
-            self.error_rate = 0.08
-            self.suboptimal_move_chance = 0.12
-        elif elo_level < 1200:
-            # Nivel alto (1000-1100 ELO) - Optimizado para velocidad
-            self.depth = 3  # Reducido de 4 a 3 para mejor rendimiento
-            self.error_rate = 0.03  # Ligeramente aumentado para compensar
-            self.suboptimal_move_chance = 0.06
-        elif elo_level < 1400:
-            # Nivel experto (1200-1300 ELO)
-            self.depth = 3  # Reducido de 4 a 3
-            self.error_rate = 0.015
-            self.suboptimal_move_chance = 0.03
-        elif elo_level < 1600:
-            # Nivel avanzado (1400-1500 ELO)
-            self.depth = 4  # Reducido de 5 a 4
-            self.error_rate = 0.01
-            self.suboptimal_move_chance = 0.02
-        else:
-            # Nivel maestro (1600+ ELO)
-            self.depth = 4  # Reducido de 5 a 4
-            self.error_rate = 0.005
-            self.suboptimal_move_chance = 0.01
-        
+        # Tabla de niveles ELO y sus configuraciones asociadas
+        # (mínimo, máximo, profundidad, error, subóptimo)
+        niveles = [
+            (0,    200,   1, 0.25, 0.40),  # Muy principiante
+            (201,  399,   2, 0.20, 0.30),  # Principiante
+            (400,  599,   2, 0.15, 0.20),  # Nivel bajo
+            (600,  799,   3, 0.12, 0.18),  # Nivel medio-bajo
+            (800,  999,   3, 0.08, 0.12),  # Nivel medio-alto
+            (1000, 1199,  3, 0.03, 0.06),  # Nivel alto
+            (1200, 1399,  3, 0.015, 0.03), # Nivel experto
+            (1400, 1599,  3, 0.008, 0.015),  # Nivel avanzado (optimizado)
+            (1600, float('inf'), 3, 0.003, 0.005),  # Nivel maestro (optimizado)
+        ]
+
+        # Buscar configuración adecuada para el elo_level
+        for minimo, maximo, profundidad, error, suboptimo in niveles:
+            if minimo <= elo_level <= maximo:
+                self.depth = profundidad
+                self.error_rate = error
+                self.suboptimal_move_chance = suboptimo
+                break
+
         # Actualizar profundidad del motor
         self.engine.set_depth(self.depth)
         
@@ -278,9 +254,9 @@ class ChessBot400:
             return 1050
         elif self.depth == 3 and self.error_rate >= 0.015:
             return 1250
-        elif self.depth == 4 and self.error_rate >= 0.01:
+        elif self.depth == 3 and self.error_rate >= 0.008:
             return 1450
-        elif self.depth == 4:
+        elif self.depth == 3 and self.error_rate >= 0.003:
             return 1650
         else:
             return 1800
