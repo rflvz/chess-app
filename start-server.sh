@@ -202,17 +202,68 @@ fi
 
 cd chess-engine
 
+# Verificar que existe requirements.txt
+if [ ! -f "requirements.txt" ]; then
+    print_error "requirements.txt no encontrado en chess-engine/"
+    cleanup
+fi
+
 # Verificar/crear entorno virtual
 if [ ! -d "venv" ]; then
     print_warning "Entorno virtual no encontrado. Creando..."
     python3 -m venv venv
+    if [ $? -ne 0 ]; then
+        print_error "No se pudo crear el entorno virtual"
+        print_info "Intenta instalar: sudo apt-get install python3-venv"
+        cleanup
+    fi
     print_success "Entorno virtual creado"
+    
+    # Activar y actualizar pip
+    print_info "Actualizando pip..."
+    source venv/bin/activate
+    pip install --upgrade pip -q
+    
+    # Instalar dependencias
+    print_info "Instalando dependencias de Python..."
+    pip install -q -r requirements.txt
+    print_success "Dependencias instaladas"
+else
+    # Verificar que el activate existe y es accesible
+    if [ ! -f "venv/bin/activate" ]; then
+        print_error "venv existe pero venv/bin/activate no se encuentra"
+        print_warning "El entorno virtual puede estar corrupto. Recreando..."
+        rm -rf venv
+        python3 -m venv venv
+        if [ $? -ne 0 ]; then
+            print_error "No se pudo crear el entorno virtual"
+            cleanup
+        fi
+        print_success "Entorno virtual recreado"
+        source venv/bin/activate
+        pip install --upgrade pip -q
+        pip install -q -r requirements.txt
+        print_success "Dependencias instaladas"
+    else
+        # Activar entorno virtual existente e instalar/actualizar dependencias
+        print_info "Activando entorno virtual..."
+        source venv/bin/activate
+        
+        if [ $? -ne 0 ]; then
+            print_error "No se pudo activar el entorno virtual"
+            print_warning "Puede haber un problema de permisos. Recreando venv..."
+            rm -rf venv
+            python3 -m venv venv
+            source venv/bin/activate
+            pip install --upgrade pip -q
+            pip install -q -r requirements.txt
+            print_success "Entorno virtual recreado e instalado"
+        else
+            print_info "Verificando/actualizando dependencias de Python..."
+            pip install -q -r requirements.txt
+        fi
+    fi
 fi
-
-# Activar entorno virtual e instalar dependencias
-print_info "Instalando/verificando dependencias de Python..."
-source venv/bin/activate
-pip install -q -r requirements.txt
 
 # Iniciar Chess Engine en background
 print_info "Iniciando Chess Engine en puerto 5000..."
