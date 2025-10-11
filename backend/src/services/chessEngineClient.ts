@@ -4,7 +4,7 @@ import axios, { AxiosError } from 'axios';
 import { BotMoveResponse } from '../types/game.types';
 
 const PYTHON_ENGINE_URL = process.env.PYTHON_ENGINE_URL || 'http://localhost:5000';
-const TIMEOUT = 5000; // 5 segundos
+const TIMEOUT = 15000; // 15 segundos (para niveles altos con depth=4-5)
 const MAX_RETRIES = 3;
 
 /**
@@ -12,6 +12,7 @@ const MAX_RETRIES = 3;
  */
 interface GetMoveRequest {
   fen: string;
+  elo?: number;  // Nivel ELO del bot (200-2000)
 }
 
 /**
@@ -37,17 +38,20 @@ export class ChessEngineClient {
   /**
    * Obtiene el mejor movimiento del bot dada una posición FEN
    * @param fen - Posición en notación FEN
+   * @param elo - Nivel ELO del bot (default: 400)
    * @returns Movimiento en notación UCI y evaluación
    * @throws Error si el motor no responde o hay error
    */
-  async getBotMove(fen: string): Promise<BotMoveResponse> {
+  async getBotMove(fen: string, elo: number = 400): Promise<BotMoveResponse> {
     let lastError: Error | null = null;
 
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
       try {
+        const requestBody: GetMoveRequest = { fen, elo };
+        
         const response = await axios.post<PythonMoveResponse>(
           `${this.baseURL}/get-move`,
-          { fen } as GetMoveRequest,
+          requestBody,
           {
             timeout: this.timeout,
             headers: {

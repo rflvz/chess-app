@@ -16,11 +16,15 @@ export class GameManager {
 
   /**
    * Crea una nueva partida
+   * @param botElo - Nivel ELO del bot (default: 400)
    * @returns Partida creada
    */
-  createGame(): Game {
+  createGame(botElo: number = 400): Game {
     const id = uuidv4();
     const chess = new Chess();
+    
+    // Validar rango de ELO
+    const validatedElo = Math.max(200, Math.min(2000, botElo));
     
     const game: Game = {
       id,
@@ -28,12 +32,13 @@ export class GameManager {
       moves: [],
       status: 'active' as GameStatus,
       winner: null,
+      botElo: validatedElo,
       createdAt: new Date(),
       updatedAt: new Date()
     };
 
     this.games.set(id, game);
-    console.log(`✅ Partida creada: ${id}`);
+    console.log(`✅ Partida creada: ${id} (Bot ELO: ${validatedElo})`);
     
     return game;
   }
@@ -67,11 +72,14 @@ export class GameManager {
 
     // Validar y ejecutar movimiento
     const chess = new Chess(game.fen);
+    console.log(`      🔧 GameManager: Movimiento "${move}" en FEN: ${game.fen.substring(0, 50)}...`);
     const result = chess.move(move);
 
     if (!result) {
       throw new Error(`Movimiento inválido: ${move}`);
     }
+    
+    console.log(`      ✅ Chess.js procesó: ${result.san} (promotion: ${result.promotion || 'none'})`);
 
     // Actualizar partida
     game.fen = chess.fen();

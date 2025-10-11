@@ -96,6 +96,9 @@ export function useChessGame() {
     }
 
     try {
+      // Log de depuración
+      console.log('📤 makeMove:', { from, to, promotion });
+
       // Validar movimiento localmente con chess.js
       const move = chess.move({
         from,
@@ -108,8 +111,13 @@ export function useChessGame() {
         return false;
       }
 
+      console.log('✅ Movimiento validado:', move.san, { promotion: move.promotion });
+
       // Enviar movimiento al backend vía WebSocket
-      const moveUci = `${from}${to}${promotion || ''}`;
+      // IMPORTANTE: Si chess.js validó una promoción, SIEMPRE incluir la letra
+      const promotionLetter = move.promotion || promotion || '';
+      const moveUci = `${from}${to}${promotionLetter}`;
+      console.log('📡 Enviando UCI:', moveUci, '(promotion:', promotionLetter, ')');
       sendMove(store.gameId, moveUci);
 
       // Optimistic update

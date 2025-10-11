@@ -35,6 +35,7 @@ export interface Game {
   moves: string[];
   status: GameStatus;
   winner: GameWinner;
+  botElo: number;  // Nivel ELO del bot para esta partida
   createdAt: Date;
   updatedAt: Date;
 }
@@ -44,6 +45,7 @@ export interface Game {
  */
 export interface CreateGameData {
   playerColor?: PlayerColor;
+  botElo?: number;  // Nivel ELO del bot (default: 400)
 }
 
 /**

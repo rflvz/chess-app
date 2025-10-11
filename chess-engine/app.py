@@ -55,7 +55,8 @@ def get_move():
     
     Request Body:
         {
-            "fen": "posición en notación FEN"
+            "fen": "posición en notación FEN",
+            "elo": 1000  # Opcional: nivel ELO del bot (200-2000, default: 400)
         }
     
     Response:
@@ -78,11 +79,28 @@ def get_move():
             }), 400
         
         fen = data.get('fen')
+        elo = data.get('elo', 400)  # Default: 400 ELO
         
         if not fen:
             return jsonify({
                 'error': 'Campo "fen" requerido'
             }), 400
+        
+        # Validar y ajustar ELO
+        if not isinstance(elo, (int, float)):
+            return jsonify({
+                'error': 'Campo "elo" debe ser un número'
+            }), 400
+        
+        elo = int(elo)
+        if elo < 200 or elo > 2000:
+            return jsonify({
+                'error': 'ELO debe estar entre 200 y 2000'
+            }), 400
+        
+        # Ajustar dificultad del bot según el ELO solicitado
+        app.logger.info(f'🎯 Ajustando bot a ELO: {elo}')
+        bot.set_difficulty(elo)
         
         # Validar FEN básico
         try:
@@ -102,6 +120,9 @@ def get_move():
                 'evaluation': evaluation,
                 'message': 'No hay movimientos legales disponibles'
             }), 200
+        
+        # Log con información de ELO
+        app.logger.info(f'🤖 Bot move (ELO {elo}): {move_uci} (eval: {evaluation:.2f})')
         
         # Respuesta exitosa
         return jsonify({

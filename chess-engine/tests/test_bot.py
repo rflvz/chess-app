@@ -309,6 +309,127 @@ class TestEdgeCases:
         assert evaluation < -9000
 
 
+class TestAdvancedDifficultyLevels:
+    """Tests para niveles de dificultad avanzados (1000-1600+ ELO)."""
+    
+    def test_difficulty_1000_is_more_challenging_than_800(self):
+        """El nivel 1000 debe ser más desafiante que el 800."""
+        bot_800 = ChessBot400()
+        bot_1000 = ChessBot400()
+        
+        bot_800.set_difficulty(800)
+        bot_1000.set_difficulty(1000)
+        
+        # Nivel 1000 debe tener más profundidad
+        assert bot_1000.depth > bot_800.depth, \
+            f"Nivel 1000 depth={bot_1000.depth} debe ser > que nivel 800 depth={bot_800.depth}"
+        
+        # Nivel 1000 debe tener menos errores
+        assert bot_1000.error_rate < bot_800.error_rate, \
+            f"Nivel 1000 error={bot_1000.error_rate} debe ser < que nivel 800 error={bot_800.error_rate}"
+        
+        # Nivel 1000 debe tener menos movimientos subóptimos
+        assert bot_1000.suboptimal_move_chance < bot_800.suboptimal_move_chance, \
+            f"Nivel 1000 suboptimal={bot_1000.suboptimal_move_chance} debe ser < que nivel 800 suboptimal={bot_800.suboptimal_move_chance}"
+    
+    def test_level_1000_configuration(self):
+        """Verificar configuración específica del nivel 1000."""
+        bot = ChessBot400()
+        bot.set_difficulty(1000)
+        
+        assert bot.depth == 4, f"Nivel 1000 debe tener depth=4, tiene {bot.depth}"
+        assert bot.error_rate == 0.04, f"Nivel 1000 debe tener error_rate=0.04, tiene {bot.error_rate}"
+        assert bot.suboptimal_move_chance == 0.08, f"Nivel 1000 debe tener suboptimal=0.08, tiene {bot.suboptimal_move_chance}"
+    
+    def test_level_1200_configuration(self):
+        """Verificar configuración específica del nivel 1200."""
+        bot = ChessBot400()
+        bot.set_difficulty(1200)
+        
+        assert bot.depth == 4, f"Nivel 1200 debe tener depth=4, tiene {bot.depth}"
+        assert bot.error_rate == 0.02, f"Nivel 1200 debe tener error_rate=0.02, tiene {bot.error_rate}"
+        assert bot.suboptimal_move_chance == 0.04, f"Nivel 1200 debe tener suboptimal=0.04, tiene {bot.suboptimal_move_chance}"
+    
+    def test_level_1400_configuration(self):
+        """Verificar configuración específica del nivel 1400."""
+        bot = ChessBot400()
+        bot.set_difficulty(1400)
+        
+        assert bot.depth == 5, f"Nivel 1400 debe tener depth=5, tiene {bot.depth}"
+        assert bot.error_rate == 0.015, f"Nivel 1400 debe tener error_rate=0.015, tiene {bot.error_rate}"
+        assert bot.suboptimal_move_chance == 0.025, f"Nivel 1400 debe tener suboptimal=0.025, tiene {bot.suboptimal_move_chance}"
+    
+    def test_level_1600_plus_configuration(self):
+        """Verificar configuración específica del nivel 1600+."""
+        bot = ChessBot400()
+        bot.set_difficulty(1600)
+        
+        assert bot.depth == 5, f"Nivel 1600+ debe tener depth=5, tiene {bot.depth}"
+        assert bot.error_rate == 0.01, f"Nivel 1600+ debe tener error_rate=0.01, tiene {bot.error_rate}"
+        assert bot.suboptimal_move_chance == 0.02, f"Nivel 1600+ debe tener suboptimal=0.02, tiene {bot.suboptimal_move_chance}"
+    
+    def test_progressive_difficulty_increase(self):
+        """Los niveles deben aumentar progresivamente en dificultad."""
+        bot = ChessBot400()
+        
+        levels = [800, 1000, 1200, 1400, 1600]
+        configs = []
+        
+        for level in levels:
+            bot.set_difficulty(level)
+            configs.append({
+                'level': level,
+                'depth': bot.depth,
+                'error': bot.error_rate,
+                'suboptimal': bot.suboptimal_move_chance
+            })
+        
+        # Verificar que la profundidad aumenta o se mantiene
+        for i in range(len(configs) - 1):
+            assert configs[i+1]['depth'] >= configs[i]['depth'], \
+                f"Depth no debe disminuir: nivel {configs[i]['level']} tiene {configs[i]['depth']}, nivel {configs[i+1]['level']} tiene {configs[i+1]['depth']}"
+        
+        # Verificar que el error disminuye
+        for i in range(len(configs) - 1):
+            assert configs[i+1]['error'] <= configs[i]['error'], \
+                f"Error debe disminuir: nivel {configs[i]['level']} tiene {configs[i]['error']}, nivel {configs[i+1]['level']} tiene {configs[i+1]['error']}"
+        
+        # Verificar que los movimientos subóptimos disminuyen
+        for i in range(len(configs) - 1):
+            assert configs[i+1]['suboptimal'] <= configs[i]['suboptimal'], \
+                f"Suboptimal debe disminuir: nivel {configs[i]['level']} tiene {configs[i]['suboptimal']}, nivel {configs[i+1]['level']} tiene {configs[i+1]['suboptimal']}"
+    
+    def test_all_advanced_levels_return_valid_moves(self):
+        """Todos los niveles avanzados deben retornar movimientos válidos."""
+        levels = [1000, 1100, 1200, 1300, 1400, 1500, 1600, 1800]
+        fen = chess.STARTING_FEN
+        
+        for level in levels:
+            bot = ChessBot400()
+            bot.set_difficulty(level)
+            
+            move_uci, evaluation = bot.get_move(fen)
+            
+            assert move_uci is not None, f"Nivel {level} debe retornar un movimiento"
+            assert isinstance(move_uci, str), f"Nivel {level} debe retornar string UCI"
+            assert isinstance(evaluation, (int, float)), f"Nivel {level} debe retornar evaluación numérica"
+            
+            # Verificar que es un movimiento legal
+            board = chess.Board(fen)
+            move = chess.Move.from_uci(move_uci)
+            assert move in board.legal_moves, f"Nivel {level} debe hacer movimiento legal"
+    
+    def test_level_1800_configuration(self):
+        """Verificar configuración del nivel más alto (1800+)."""
+        bot = ChessBot400()
+        bot.set_difficulty(1800)
+        
+        # Debe tener la configuración más fuerte
+        assert bot.depth == 5, f"Nivel 1800+ debe tener depth=5, tiene {bot.depth}"
+        assert bot.error_rate == 0.01, f"Nivel 1800+ debe tener error_rate=0.01, tiene {bot.error_rate}"
+        assert bot.suboptimal_move_chance == 0.02, f"Nivel 1800+ debe tener suboptimal=0.02, tiene {bot.suboptimal_move_chance}"
+
+
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])
 

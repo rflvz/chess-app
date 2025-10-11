@@ -14,7 +14,8 @@ import {
 
 // Schemas de validación con Zod
 const startGameSchema = z.object({
-  playerColor: z.enum(['white', 'black']).optional()
+  playerColor: z.enum(['white', 'black']).optional(),
+  botElo: z.number().int().min(200).max(2000).optional().default(400)
 });
 
 const makeMoveSchema = z.object({
@@ -38,8 +39,11 @@ export async function startGame(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Crear partida
-    const game = gameManager.createGame();
+    const { botElo } = validation.data;
+
+    // Crear partida con nivel de dificultad
+    console.log(`🎮 Creando partida con Bot ELO: ${botElo}`);
+    const game = gameManager.createGame(botElo);
 
     const response: StartGameResponse = {
       gameId: game.id,
@@ -187,8 +191,9 @@ export async function getBotMove(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Obtener movimiento del bot desde Python
-    const botResponse = await chessEngineClient.getBotMove(game.fen);
+    // Obtener movimiento del bot desde Python con el ELO configurado
+    console.log(`🤖 Solicitando movimiento del bot (ELO: ${game.botElo})`);
+    const botResponse = await chessEngineClient.getBotMove(game.fen, game.botElo);
 
     // Realizar el movimiento del bot
     const updatedGame = gameManager.makeMove(id, botResponse.move);

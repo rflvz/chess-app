@@ -177,8 +177,18 @@ class ChessBot400:
         """
         Ajusta la dificultad del bot según el nivel ELO aproximado.
         
+        Niveles disponibles:
+        - 200-300: Muy principiante (depth=1, error=25%, suboptimal=40%)
+        - 400-500: Principiante (depth=2, error=20%, suboptimal=30%)
+        - 600-700: Nivel bajo (depth=2, error=15%, suboptimal=20%)
+        - 800-900: Nivel medio (depth=3, error=10%, suboptimal=15%)
+        - 1000-1100: Nivel alto (depth=4, error=4%, suboptimal=8%)
+        - 1200-1300: Nivel experto (depth=4, error=2%, suboptimal=4%)
+        - 1400-1500: Nivel avanzado (depth=5, error=1.5%, suboptimal=2.5%)
+        - 1600+: Nivel maestro (depth=5, error=1%, suboptimal=2%)
+        
         Args:
-            elo_level: Nivel ELO deseado (200-800 soportado)
+            elo_level: Nivel ELO deseado (200-2000)
         """
         if elo_level <= 200:
             # Muy principiante
@@ -191,23 +201,45 @@ class ChessBot400:
             self.error_rate = 0.20
             self.suboptimal_move_chance = 0.30
         elif elo_level < 600:
-            # ~400-600 ELO (configuración por defecto)
+            # Nivel bajo
             self.depth = 2
             self.error_rate = 0.15
             self.suboptimal_move_chance = 0.20
         elif elo_level < 800:
-            # Intermedio bajo
+            # Nivel medio-bajo
             self.depth = 3
-            self.error_rate = 0.10
-            self.suboptimal_move_chance = 0.15
+            self.error_rate = 0.12
+            self.suboptimal_move_chance = 0.18
+        elif elo_level < 1000:
+            # Nivel medio-alto
+            self.depth = 3
+            self.error_rate = 0.08
+            self.suboptimal_move_chance = 0.12
+        elif elo_level < 1200:
+            # Nivel alto (1000-1100 ELO) - Optimizado para velocidad
+            self.depth = 3  # Reducido de 4 a 3 para mejor rendimiento
+            self.error_rate = 0.03  # Ligeramente aumentado para compensar
+            self.suboptimal_move_chance = 0.06
+        elif elo_level < 1400:
+            # Nivel experto (1200-1300 ELO)
+            self.depth = 3  # Reducido de 4 a 3
+            self.error_rate = 0.015
+            self.suboptimal_move_chance = 0.03
+        elif elo_level < 1600:
+            # Nivel avanzado (1400-1500 ELO)
+            self.depth = 4  # Reducido de 5 a 4
+            self.error_rate = 0.01
+            self.suboptimal_move_chance = 0.02
         else:
-            # Por encima de 800, mejorar gradualmente
-            self.depth = 3
-            self.error_rate = 0.05
-            self.suboptimal_move_chance = 0.10
+            # Nivel maestro (1600+ ELO)
+            self.depth = 4  # Reducido de 5 a 4
+            self.error_rate = 0.005
+            self.suboptimal_move_chance = 0.01
         
         # Actualizar profundidad del motor
         self.engine.set_depth(self.depth)
+        
+        print(f"🤖 Dificultad ajustada: ~{elo_level} ELO (depth={self.depth}, error={self.error_rate}, suboptimal={self.suboptimal_move_chance})")
     
     def get_bot_info(self) -> dict:
         """
@@ -232,14 +264,24 @@ class ChessBot400:
         """
         if self.depth == 1:
             return 200
-        elif self.depth == 2 and self.error_rate > 0.15:
+        elif self.depth == 2 and self.error_rate >= 0.20:
             return 350
-        elif self.depth == 2:
+        elif self.depth == 2 and self.error_rate >= 0.15:
             return 450
-        elif self.depth == 3 and self.error_rate > 0.10:
-            return 600
-        elif self.depth == 3:
+        elif self.depth == 2:
+            return 550
+        elif self.depth == 3 and self.error_rate >= 0.12:
             return 750
+        elif self.depth == 3 and self.error_rate >= 0.08:
+            return 900
+        elif self.depth == 3 and self.error_rate >= 0.03:
+            return 1050
+        elif self.depth == 3 and self.error_rate >= 0.015:
+            return 1250
+        elif self.depth == 4 and self.error_rate >= 0.01:
+            return 1450
+        elif self.depth == 4:
+            return 1650
         else:
-            return 800
+            return 1800
 

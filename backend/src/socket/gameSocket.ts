@@ -23,19 +23,23 @@ export function setupGameSocket(io: Server) {
 
     // Recibir movimiento del jugador
     socket.on('game:move', async ({ gameId, move }: { gameId: string; move: string }) => {
-      console.log(`Movimiento recibido: ${move} en partida ${gameId}`);
+      console.log(`📥 Movimiento recibido: "${move}" en partida ${gameId}`);
+      console.log(`   Longitud: ${move.length}, Caracteres: [${move.split('').join(', ')}]`);
       
       try {
         // Ejecutar movimiento del jugador
+        console.log(`   Intentando ejecutar movimiento...`);
         const result = gameManager.makeMove(gameId, move);
+        console.log(`   ✅ Movimiento ejecutado exitosamente`);
         
         // Emitir actualización a todos en la partida
         io.to(gameId).emit('game:updated', result);
         
         // Si la partida sigue activa, solicitar movimiento del bot
         if (result.status === 'active') {
-          // Solicitar movimiento del bot
-          const botMove = await chessEngineClient.getBotMove(result.fen);
+          // Solicitar movimiento del bot con el ELO configurado para esta partida
+          console.log(`🤖 Solicitando movimiento del bot (ELO: ${result.botElo})`);
+          const botMove = await chessEngineClient.getBotMove(result.fen, result.botElo);
           
           // Ejecutar movimiento del bot
           const botResult = gameManager.makeMove(gameId, botMove.move);

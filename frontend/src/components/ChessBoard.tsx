@@ -35,10 +35,20 @@ export function ChessBoard({ fen, onMove, getLegalMoves, disabled }: ChessBoardP
     if (disabled) return false;
 
     // Detectar promoción
-    const promotion = piece[1].toLowerCase() === 'p' &&
-                     (targetSquare[1] === '8' || targetSquare[1] === '1')
-      ? 'q' // Auto-promoción a reina
-      : undefined;
+    const isPawn = piece[1].toLowerCase() === 'p';
+    const isPromotionRow = targetSquare[1] === '8' || targetSquare[1] === '1';
+    const promotion = isPawn && isPromotionRow ? 'q' : undefined;
+
+    // Log de depuración
+    console.log('🔍 onPieceDrop:', { 
+      piece, 
+      isPawn, 
+      sourceSquare, 
+      targetSquare, 
+      targetRow: targetSquare[1], 
+      isPromotionRow,
+      promotion 
+    });
 
     const moveSuccess = onMove(sourceSquare, targetSquare, promotion);
 

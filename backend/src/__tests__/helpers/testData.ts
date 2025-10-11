@@ -52,6 +52,7 @@ export const createMockGame = (overrides?: Partial<Game>): Game => {
     moves: [],
     status: 'active',
     winner: null,
+    botElo: 400,  // Nivel ELO por defecto para tests
     createdAt: new Date('2024-01-01T00:00:00Z'),
     updatedAt: new Date('2024-01-01T00:00:00Z'),
     ...overrides,

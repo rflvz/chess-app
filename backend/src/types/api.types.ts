@@ -7,6 +7,7 @@ import { GameWinner, GameStatus } from './game.types';
  */
 export interface StartGameRequest {
   playerColor?: 'white' | 'black';
+  botElo?: number;  // Nivel ELO del bot (200-2000)
 }
 
 /**
