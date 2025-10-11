@@ -60,12 +60,42 @@ Scopes: engine, bot, api, websocket, components, hooks, etc.
 - **npm** o **yarn**
 - **Git**
 
-## 🚀 Instalación
+## 🚀 Inicio Rápido (Recomendado)
+
+### Opción 1: Script Automático (Más Fácil) ⭐
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/rflvz/chess-app.git
+cd chess-app
+
+# Iniciar todos los servicios con UN solo comando
+./start-server.sh
+
+# Presiona Ctrl+C para detener todo
+# O usa: ./stop-server.sh
+```
+
+El script automáticamente:
+- ✅ Verifica dependencias
+- ✅ Limpia puertos en uso
+- ✅ Inicia Chess Engine, Backend y Frontend
+- ✅ Espera a que cada servicio esté listo
+- ✅ Muestra logs en tiempo real
+- ✅ Abre el navegador automáticamente
+
+Ver documentación completa en **[SCRIPTS_README.md](SCRIPTS_README.md)**
+
+---
+
+### Opción 2: Instalación Manual
+
+## 🚀 Instalación Manual
 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/rflvz/chess-app.git
 cd chess-app
 ```
 
