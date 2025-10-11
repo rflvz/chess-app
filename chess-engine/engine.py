@@ -14,8 +14,14 @@ class ChessEngine:
     """
     Motor de ajedrez que utiliza el algoritmo Minimax con poda Alpha-Beta.
     
+    Optimizaciones implementadas:
+    - Transposition Table: Caché de posiciones ya evaluadas
+    - Move Ordering: Prioriza movimientos prometedores
+    
     Attributes:
         depth: Profundidad máxima de búsqueda (número de plys/movimientos)
+        transposition_table: Diccionario que almacena posiciones evaluadas
+        tt_hits: Contador de aciertos en la tabla de transposición
     """
     
     def __init__(self, depth: int = 3):
@@ -27,6 +33,9 @@ class ChessEngine:
         """
         self.depth = depth
         self.nodes_searched = 0  # Para estadísticas
+        self.transposition_table = {}  # Caché de posiciones
+        self.tt_hits = 0  # Aciertos en caché
+        self.tt_max_size = 100000  # Límite de entradas en caché
     
     def get_best_move(self, fen: str) -> Tuple[Optional[chess.Move], float]:
         """
@@ -48,8 +57,14 @@ class ChessEngine:
         except ValueError as e:
             raise ValueError(f"FEN inválido: {e}")
         
-        # Reiniciar contador de nodos
+        # Limpiar caché si crece demasiado (mantener 50% más recientes)
+        if len(self.transposition_table) > self.tt_max_size:
+            items = list(self.transposition_table.items())
+            self.transposition_table = dict(items[self.tt_max_size // 2:])
+        
+        # Reiniciar contadores
         self.nodes_searched = 0
+        self.tt_hits = 0
         
         # Verificar si hay movimientos legales
         legal_moves = list(board.legal_moves)
@@ -58,6 +73,9 @@ class ChessEngine:
         
         best_move = None
         best_value = float('-inf') if board.turn == chess.WHITE else float('inf')
+        
+        # Ordenar movimientos para mejorar podas
+        legal_moves = self.order_moves(board, legal_moves)
         
         # Evaluar cada movimiento posible
         for move in legal_moves:
@@ -86,6 +104,81 @@ class ChessEngine:
         
         return best_move, best_value
     
+    def order_moves(self, board: chess.Board, moves: list) -> list:
+        """
+        Ordena movimientos por prioridad para mejorar podas alpha-beta.
+        
+        Prioridad (de mayor a menor):
+        1. Capturas de piezas valiosas (QxQ > QxP) - MVV-LVA
+        2. Promociones de peones
+        3. Jaques
+        4. Desarrollo de piezas
+        5. Resto de movimientos
+        
+        Args:
+            board: Tablero actual
+            moves: Lista de movimientos legales
+            
+        Returns:
+            Lista de movimientos ordenados por prioridad
+        """
+        piece_values = {
+            chess.PAWN: 100,
+            chess.KNIGHT: 320,
+            chess.BISHOP: 330,
+            chess.ROOK: 500,
+            chess.QUEEN: 900,
+            chess.KING: 20000
+        }
+        
+        def move_priority(move: chess.Move) -> int:
+            priority = 0
+            
+            # 1. Capturas (MVV-LVA: Most Valuable Victim - Least Valuable Attacker)
+            if board.is_capture(move):
+                captured_piece = board.piece_at(move.to_square)
+                moving_piece = board.piece_at(move.from_square)
+                
+                if captured_piece and moving_piece:
+                    victim_value = piece_values.get(captured_piece.piece_type, 0)
+                    attacker_value = piece_values.get(moving_piece.piece_type, 100)
+                    # Priorizar: capturar piezas valiosas con piezas baratas
+                    priority += 10000 + victim_value - attacker_value
+            
+            # 2. Promociones
+            if move.promotion:
+                promotion_bonus = piece_values.get(move.promotion, 0)
+                priority += 9000 + promotion_bonus
+            
+            # 3. Jaques
+            board.push(move)
+            if board.is_check():
+                priority += 5000
+            board.pop()
+            
+            # 4. Desarrollo (mover piezas desde posición inicial)
+            moving_piece = board.piece_at(move.from_square)
+            if moving_piece:
+                from_rank = chess.square_rank(move.from_square)
+                piece_type = moving_piece.piece_type
+                
+                # Desarrollo de piezas menores desde su fila inicial
+                if piece_type in [chess.KNIGHT, chess.BISHOP]:
+                    if (board.turn == chess.WHITE and from_rank == 0) or \
+                       (board.turn == chess.BLACK and from_rank == 7):
+                        priority += 1000
+                
+                # Movimientos hacia el centro
+                to_file = chess.square_file(move.to_square)
+                to_rank = chess.square_rank(move.to_square)
+                center_proximity = abs(to_file - 3.5) + abs(to_rank - 3.5)
+                priority += int((7 - center_proximity) * 10)
+            
+            return priority
+        
+        # Ordenar de mayor a menor prioridad
+        return sorted(moves, key=move_priority, reverse=True)
+    
     def minimax(
         self, 
         board: chess.Board, 
@@ -95,7 +188,11 @@ class ChessEngine:
         maximizing_player: bool
     ) -> float:
         """
-        Algoritmo Minimax con poda Alpha-Beta.
+        Algoritmo Minimax con poda Alpha-Beta y optimizaciones.
+        
+        Optimizaciones:
+        - Transposition Table: Evita recalcular posiciones
+        - Move Ordering: Mejora eficiencia de podas
         
         Args:
             board: Tablero actual
@@ -109,11 +206,28 @@ class ChessEngine:
         """
         self.nodes_searched += 1
         
+        # 🚀 OPTIMIZACIÓN 1: Buscar en Transposition Table
+        # Usar board_fen() para ignorar contadores de movimiento (50 moves, etc)
+        board_hash = hash(board.board_fen())
+        
+        if board_hash in self.transposition_table:
+            stored_depth, stored_value = self.transposition_table[board_hash]
+            # Solo usar si la profundidad almacenada es >= a la actual
+            if stored_depth >= depth:
+                self.tt_hits += 1
+                return stored_value
+        
         # Condiciones de parada
         if depth == 0 or board.is_game_over():
-            return evaluate_position(board)
+            eval_value = evaluate_position(board)
+            # Guardar en transposition table
+            self.transposition_table[board_hash] = (depth, eval_value)
+            return eval_value
         
         legal_moves = list(board.legal_moves)
+        
+        # 🚀 OPTIMIZACIÓN 2: Ordenar movimientos para mejorar podas
+        legal_moves = self.order_moves(board, legal_moves)
         
         if maximizing_player:
             # Jugador maximizador (blancas) busca el valor máximo
@@ -131,6 +245,8 @@ class ChessEngine:
                 if beta <= alpha:
                     break
             
+            # Guardar resultado en transposition table
+            self.transposition_table[board_hash] = (depth, max_eval)
             return max_eval
         
         else:
@@ -149,6 +265,8 @@ class ChessEngine:
                 if beta <= alpha:
                     break
             
+            # Guardar resultado en transposition table
+            self.transposition_table[board_hash] = (depth, min_eval)
             return min_eval
     
     def set_depth(self, depth: int) -> None:
@@ -167,10 +285,16 @@ class ChessEngine:
         Obtiene estadísticas de la última búsqueda.
         
         Returns:
-            dict: Diccionario con estadísticas (nodos buscados, etc.)
+            dict: Diccionario con estadísticas (nodos buscados, tt hits, etc.)
         """
+        tt_hit_rate = (self.tt_hits / self.nodes_searched * 100) if self.nodes_searched > 0 else 0
+        
         return {
             'nodes_searched': self.nodes_searched,
-            'depth': self.depth
+            'depth': self.depth,
+            'tt_size': len(self.transposition_table),
+            'tt_hits': self.tt_hits,
+            'tt_hit_rate': f"{tt_hit_rate:.1f}%",
+            'effective_nodes': self.nodes_searched - self.tt_hits  # Nodos realmente calculados
         }
 

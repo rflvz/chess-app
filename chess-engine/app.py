@@ -121,8 +121,15 @@ def get_move():
                 'message': 'No hay movimientos legales disponibles'
             }), 200
         
-        # Log con información de ELO
-        app.logger.info(f'🤖 Bot move (ELO {elo}): {move_uci} (eval: {evaluation:.2f})')
+        # Obtener estadísticas del motor
+        stats = bot.engine.get_stats()
+        
+        # Log con información de ELO y estadísticas de optimización
+        app.logger.info(
+            f'🤖 Bot move (ELO {elo}): {move_uci} (eval: {evaluation:.2f}) | '
+            f'Nodos: {stats["nodes_searched"]:,} | TT hits: {stats["tt_hits"]} ({stats["tt_hit_rate"]}) | '
+            f'Efectivos: {stats["effective_nodes"]:,}'
+        )
         
         # Respuesta exitosa
         return jsonify({
