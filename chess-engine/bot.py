@@ -60,6 +60,9 @@ class ChessBot400:
         Raises:
             ValueError: Si el FEN es inválido
         """
+        # ⚠️ "fen" es una cadena en notación Forsyth-Edwards (FEN) que describe el estado completo de un tablero de ajedrez.
+        # Ejemplo: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        # Se utiliza para inicializar la posición con python-chess.
         try:
             board = chess.Board(fen)
         except ValueError as e:
@@ -69,16 +72,22 @@ class ChessBot400:
         legal_moves = list(board.legal_moves)
         if not legal_moves:
             return None, evaluate_position(board)
-        
         # Decidir si hacer un movimiento subóptimo (simular error de principiante)
+        # Elegir movimiento subóptimo con cierta probabilidad
+        # Ejemplo de ejecución:
+        #   self.suboptimal_move_chance = 0.20
+        #   random.random() devuelve 0.15  --> 0.15 < 0.20, entra al if (elige subóptimo)
+        #   random.random() devuelve 0.85  --> 0.85 > 0.20, NO entra al if (elige mejor movimiento)
         if random.random() < self.suboptimal_move_chance and len(legal_moves) > 3:
             move, evaluation = self._get_suboptimal_move(board)
         else:
             move, evaluation = self._get_best_move_with_noise(board)
         
         # Convertir a formato UCI
+        # El formato UCI (Universal Chess Interface) representa movimientos como "e2e4", "g1f3", etc.
+        # Es una cadena de 4 caracteres: casilla_origen + casilla_destino (opcionalmente promoción).
         move_uci = move.uci() if move else None
-        
+
         return move_uci, evaluation
     
     def _get_best_move_with_noise(self, board: chess.Board) -> Tuple[Optional[chess.Move], float]:

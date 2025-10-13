@@ -27,10 +27,22 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "workflow-excalidraw/evaluator.py.md"
+                "file": "workflow-excalidraw/chess_engine.py.md"
               },
               "icon": "excalidraw-icon",
-              "title": "evaluator.py"
+              "title": "chess_engine.py"
+            }
+          },
+          {
+            "id": "eb82c0218ca8d914",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "workflow-excalidraw/chess_engine.py.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "chess_engine.py"
             }
           },
           {
@@ -62,7 +74,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -85,7 +97,7 @@
                 "autoReveal": false
               },
               "icon": "lucide-folder-closed",
-              "title": "Files"
+              "title": "Explorador de archivos"
             }
           },
           {
@@ -201,23 +213,25 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "switcher:Open quick switcher": false,
-      "graph:Open graph view": false,
-      "canvas:Create new canvas": false,
-      "daily-notes:Open today's daily note": false,
-      "templates:Insert template": false,
-      "command-palette:Open command palette": false,
-      "bases:Create new base": false,
-      "obsidian-excalidraw-plugin:New drawing": false
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false,
+      "obsidian-excalidraw-plugin:Nuevo Bosquejo": false
     }
   },
-  "active": "271f34dcbd6379e9",
+  "active": "eb82c0218ca8d914",
   "lastOpenFiles": [
-    "chess-engine/TESTS_VERIFICADOS.md",
-    "chess-engine/RESUMEN_CORRECIONES.md",
-    "chess-engine/COMANDOS_GIT.md",
+    "workflow-excalidraw/bot.py.md",
     "workflow-excalidraw/chess_engine.py.md",
     "workflow-excalidraw/evaluator.py.md",
+    "chess-engine/MEJORAS_ELO_1000_IMPLEMENTADAS.md",
+    "chess-engine/COMANDOS_GIT.md",
+    "chess-engine/TESTS_VERIFICADOS.md",
+    "chess-engine/RESUMEN_CORRECIONES.md",
     "backend/RESUMEN_TESTS.md",
     "tests/performance/README.md",
     "tests/performance/run-all-load-tests.sh",
@@ -247,8 +261,6 @@
     "tests/node_modules/axios/CHANGELOG.md",
     "tests/node_modules/rollup/README.md",
     "tests/node_modules/rollup/LICENSE.md",
-    "tests/node_modules/@vitest/ui/README.md",
-    "tests/node_modules/mlly/node_modules/pathe/README.md",
     "tests/node_modules/@vitest/ui/dist/client/favicon.svg",
     "tests/node_modules/@vitest/ui/dist/client/bg.png",
     "tests/node_modules/playwright-core/lib/vite/traceViewer/playwright-logo.svg",

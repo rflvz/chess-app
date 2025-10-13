@@ -93,15 +93,16 @@ def evaluate_position(board: chess.Board) -> float:
         if piece and piece.piece_type == chess.PAWN:
             # Obtener valor posicional de la tabla
             position_value = PAWN_TABLE[square] / 100.0  # Convertir a escala de peones
-            
+            # Esta sección aplica bonificaciones posicionales a los peones, usando la tabla "PAWN_TABLE".
+            # Para las blancas, simplemente se suma el valor de la casilla correspondiente al puntaje.
+            # Para las negras, se usa la casilla "espejo" (es decir, como si miráramos el tablero desde el lado blanco),
+            # porque PAWN_TABLE está orientada para blancas. El valor resultante se resta al puntaje, ya que es ventaja de negras.
             if piece.color == chess.WHITE:
                 score += position_value
             else:
-                # Para negras, invertir el índice (espejo vertical)
                 mirrored_square = chess.square_mirror(square)
                 mirrored_value = PAWN_TABLE[mirrored_square] / 100.0
                 score -= mirrored_value
-    
     return score
 
 

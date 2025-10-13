@@ -110,9 +110,15 @@ class ChessEngine:
         Ordena movimientos por prioridad para mejorar podas alpha-beta.
         
         Prioridad (de mayor a menor):
-        1. Capturas de piezas valiosas (QxQ > QxP) - MVV-LVA
-        2. Promociones de peones
-        3. Jaques
+        # 1. Capturas de piezas valiosas: Se da mayor prioridad a movimientos donde una pieza captura a una pieza rival más valiosa.
+        #    Ejemplo: Que una dama capture otra dama (QxQ) es más prioritario que que la dama capture un peón (QxP).
+        #    Esto se implementa usando el método MVV-LVA (Most Valuable Victim - Least Valuable Attacker).
+        2. Promociones de peones: Se da mayor prioridad a movimientos donde un peón se promociona a una pieza más valiosa.
+        #    Ejemplo: Que un peón se promocione a una dama (P=Q) es más prioritario que que el peón se promocione a un caballo (P=N).
+        3. Jaques: Se da mayor prioridad a movimientos que causan jaque.
+        #    Ejemplo: Que una torre cause jaque a la reina (RxQ) es más prioritario que que la torre cause jaque a un peón (RxP).
+        3. Jaques: Se da mayor prioridad a movimientos que causan jaque.
+        #    Ejemplo: Que una torre cause jaque a la reina (RxQ) es más prioritario que que la torre cause jaque a un peón (RxP).
         4. Desarrollo de piezas
         5. Resto de movimientos
         
@@ -158,22 +164,40 @@ class ChessEngine:
             board.pop()
             
             # 4. Desarrollo (mover piezas desde posición inicial)
+            # -----------------------------------------------------------
+            # Explicación y lógica de la prioridad de desarrollo (punto 4)
+            #
+            # Aquí se incentiva el "desarrollo" de piezas menores y el juego hacia el centro del tablero.
+            # Esto es típico de motores básicos y bots con ELO bajo-medio porque simula reglas
+            # de estrategia básica en ajedrez.
+            #
+            # - Se verifica primero si la pieza que se mueve existe.
+            # - Si es un caballo o un alfil, se premia salir de la fila inicial (desarrollo temprano):
+            #     - Para blancas: la fila inicial es 0 (primera fila)
+            #     - Para negras:  la fila inicial es 7 (última fila)
+            #   Se otorga un bonus a estos movimientos para incentivar el desarrollo rápido de piezas menores.
+            # - Se incentiva también llevar piezas hacia el centro del tablero, sumando puntos según cercanía.
+            #   Se calcula la distancia al centro (las casillas centrales son más cercanas a (3.5, 3.5)).
+            #   Cuanto más cerca esté el destino del movimiento al centro, mayor es la prioridad.
+            #
             moving_piece = board.piece_at(move.from_square)
             if moving_piece:
                 from_rank = chess.square_rank(move.from_square)
                 piece_type = moving_piece.piece_type
-                
-                # Desarrollo de piezas menores desde su fila inicial
+
+                # Desarrollo: Bonificación si un caballo o alfil sale de su fila inicial
                 if piece_type in [chess.KNIGHT, chess.BISHOP]:
                     if (board.turn == chess.WHITE and from_rank == 0) or \
                        (board.turn == chess.BLACK and from_rank == 7):
-                        priority += 1000
-                
-                # Movimientos hacia el centro
+                        priority += 1000  # Premia el desarrollo temprano
+
+                # Bonificación por ir hacia el centro
                 to_file = chess.square_file(move.to_square)
                 to_rank = chess.square_rank(move.to_square)
+                # La distancia al centro (3.5, 3.5) es óptima de tener valor bajo
                 center_proximity = abs(to_file - 3.5) + abs(to_rank - 3.5)
                 priority += int((7 - center_proximity) * 10)
+            # -----------------------------------------------------------
             
             return priority
         
