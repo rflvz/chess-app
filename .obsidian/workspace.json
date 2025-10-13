@@ -225,6 +225,7 @@
   },
   "active": "eb82c0218ca8d914",
   "lastOpenFiles": [
+    "scripts/stop-dev.ps1",
     "workflow-excalidraw/bot.py.md",
     "workflow-excalidraw/chess_engine.py.md",
     "workflow-excalidraw/evaluator.py.md",
@@ -260,7 +261,6 @@
     "tests/node_modules/@noble/hashes/README.md",
     "tests/node_modules/axios/CHANGELOG.md",
     "tests/node_modules/rollup/README.md",
-    "tests/node_modules/rollup/LICENSE.md",
     "tests/node_modules/@vitest/ui/dist/client/favicon.svg",
     "tests/node_modules/@vitest/ui/dist/client/bg.png",
     "tests/node_modules/playwright-core/lib/vite/traceViewer/playwright-logo.svg",
